@@ -40,7 +40,7 @@ const experiences = [
     type: "education",
     role: "Bachelor of Science (Mathematics)",
     company: "National University",
-    period: "Jul 2020 -Jun 2024(Ongoing)",
+    period: "Jul 2020 - Jun 2024 (Ongoing)",
     description:
       "Focused on mathematical foundations, problem-solving, and analytical reasoning with a strong emphasis on applied computing and statistics.",
     tags: ["Mathematics", "Statistics", "Problem Solving"],
@@ -66,8 +66,8 @@ const highlights = [
 ];
 
 const fadeUp = {
-  inactive: { opacity: 0, y: 24 },
-  active: (i: number) => ({
+  hidden: { opacity: 0, y: 24 },
+  show: (i: number) => ({
     opacity: 1,
     y: 0,
     transition: { duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] as const },
@@ -106,7 +106,7 @@ function TimelineItem({ item, index }: { item: (typeof experiences)[0]; index: n
       {/* Card */}
       <motion.div
         whileHover={{ x: 4 }}
-        className="mb-8 p-5 rounded-2xl bg-white/60 dark:bg-[#1F2937]/60 border border-[#DBE2EF] dark:border-[#374151]/50 hover:border-[#3F72AF]/30 dark:hover:border-[#3F8EFC]/30 transition-all shadow-sm hover:shadow-md hover:shadow-[#3F72AF]/5 dark:hover:shadow-[#3F8EFC]/5"
+        className="mb-8 rounded-lg border border-[#DBE2EF] bg-white/60 p-5 shadow-sm transition-all hover:border-[#3F72AF]/30 hover:shadow-md hover:shadow-[#3F72AF]/5 dark:border-[#374151]/50 dark:bg-[#121A27]/70 dark:hover:border-[#3F8EFC]/30 dark:hover:shadow-[#3F8EFC]/5"
       >
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
           <div>
@@ -141,7 +141,7 @@ export default function Experience() {
 
   return (
     <section id="experience" className="py-24 relative">
-      <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-[#3F72AF]/5 dark:bg-[#3F8EFC]/5 blur-3xl" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-[#3F72AF]/25 to-transparent dark:via-[#3F8EFC]/25" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6" ref={ref}>
         <motion.div
@@ -201,9 +201,9 @@ export default function Experience() {
                     initial="hidden"
                     animate={inView ? "show" : "hidden"}
                     whileHover={{ x: 4, scale: 1.02 }}
-                    className="flex items-center gap-3 p-4 rounded-2xl bg-[#DBE2EF]/50 dark:bg-[#1F2937] border border-white/60 dark:border-[#374151]/50 hover:border-[#3F72AF]/30 dark:hover:border-[#3F8EFC]/30 transition-all"
+                    className="flex items-center gap-3 rounded-lg border border-white/60 bg-white/55 p-4 transition-all hover:border-[#3F72AF]/30 dark:border-[#374151]/50 dark:bg-[#121A27]/80 dark:hover:border-[#3F8EFC]/30"
                   >
-                    <span className="p-2 rounded-xl bg-white/70 dark:bg-[#111827] border border-white/60 dark:border-[#374151]">
+                    <span className="rounded-lg border border-white/60 bg-white/70 p-2 dark:border-[#374151] dark:bg-[#080D14]">
                       <highlight.icon className="w-5 h-5 text-[#3F72AF] dark:text-[#3F8EFC]" />
                     </span>
                     <div>
@@ -224,15 +224,15 @@ export default function Experience() {
                 variants={fadeUp}
                 initial="hidden"
                 animate={inView ? "show" : "hidden"}
-                className="mt-6 p-5 rounded-2xl bg-linear-to-br from-[#3F72AF] to-[#2C5A91] dark:from-[#3F8EFC] dark:to-[#2D7AE4] text-white"
+                className="mt-6 rounded-lg bg-linear-to-br from-[#3F72AF] to-[#2C5A91] p-5 text-white dark:from-[#3F8EFC] dark:to-[#2D7AE4]"
               >
                 <p className="font-display text-xl mb-2">Ready to work together?</p>
                 <p className="font-body text-sm text-white/70 mb-4">Let's create something extraordinary.</p>
                 <button
                   onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
-                  className="w-full py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-sm font-semibold transition-all"
+                  className="w-full rounded-lg bg-white/20 py-2.5 text-sm font-semibold transition-all hover:bg-white/30"
                 >
-                  Get in touch →
+                  Get in touch &gt;
                 </button>
               </motion.div>
             </motion.div>

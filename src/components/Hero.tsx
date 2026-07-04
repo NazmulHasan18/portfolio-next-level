@@ -5,12 +5,16 @@ import { ArrowRight, Download, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { FaGithub, FaLinkedin, FaFacebook } from "react-icons/fa";
 import { TypeAnimation } from "react-type-animation";
+import { HeroBackground } from "./interactive/HeroBackground";
+import { Reveal } from "./interactive/ScrollReveal";
+import { MagneticButton } from "./interactive/MagneticButton";
+import { CountUp } from "./interactive/CountUp";
 
 const stats = [
-  { value: "2+", label: "Years Experience" },
-  { value: "50+", label: "Projects Built" },
-  { value: "100%", label: "Client Satisfaction" },
-  { value: "10+", label: "Technologies Mastered" },
+  { value: 2, suffix: "+", label: "Years Experience" },
+  { value: 20, suffix: "+", label: "Projects Built" },
+  { value: 100, suffix: "%", label: "Client Satisfaction" },
+  { value: 10, suffix: "+", label: "Technologies Mastered" },
 ];
 
 const socials = [
@@ -43,19 +47,10 @@ const fadeUp = {
 export default function Hero() {
   return (
     <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background blobs */}
+      <HeroBackground />
       <div className="absolute inset-0 pointer-events-none">
-        <motion.div
-          animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#3F72AF]/20 dark:bg-[#3F8EFC]/10 blur-3xl"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-[#DBE2EF]/60 dark:bg-[#1F2937]/60 blur-3xl"
-        />
-        {/* Grid */}
+        <div className="absolute inset-x-0 top-0 h-72 bg-linear-to-b from-[#3F72AF]/10 dark:from-[#3F8EFC]/10 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-[#DBE2EF]/50 dark:from-[#121A27]/80 to-transparent" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(63,114,175,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(63,114,175,0.04)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(63,142,252,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(63,142,252,0.04)_1px,transparent_1px)] bg-size-[40px_40px]" />
       </div>
 
@@ -66,7 +61,7 @@ export default function Hero() {
             {/* Badge */}
             <motion.div
               variants={fadeUp}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#DBE2EF] dark:bg-[#1F2937] text-[#3F72AF] dark:text-[#3F8EFC] text-sm font-medium mb-6 border border-[#3F72AF]/20 dark:border-[#3F8EFC]/20"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#3F72AF]/20 bg-white/70 px-4 py-2 text-sm font-medium text-[#3F72AF] shadow-sm shadow-[#3F72AF]/5 dark:border-[#3F8EFC]/20 dark:bg-[#121A27]/80 dark:text-[#3F8EFC]"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Available for new projects
@@ -79,18 +74,17 @@ export default function Hero() {
             {/* Greeting */}
             <motion.p
               variants={fadeUp}
-              className="font-body text-sm sm:text-base text-[#112D4E]/60 dark:text-[#9CA3AF] mb-3 tracking-wide"
+              className="mt-6 font-body text-sm sm:text-base text-[#112D4E]/60 dark:text-[#9CA3AF] mb-3 tracking-wide"
             >
-              Hey, I&apos;m 👋
+              Hey, I&apos;m
             </motion.p>
 
             {/* Name → PRIMARY (H1) */}
-            <motion.h1
-              variants={fadeUp}
-              className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] mb-4 bg-linear-to-r to-[#3F72AF] from-[#3F8EFC] bg-clip-text text-transparent"
-            >
-              Nazmul Hasan
-            </motion.h1>
+            <Reveal>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] mb-4 bg-linear-to-r to-[#3F72AF] from-[#3F8EFC] bg-clip-text text-transparent">
+                Nazmul Hasan
+              </h1>
+            </Reveal>
 
             {/* Role → SECONDARY */}
             <motion.div
@@ -113,24 +107,20 @@ export default function Hero() {
 
             {/* CTAs */}
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3 mb-10">
-              <motion.button
+              <MagneticButton
                 onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
                 whileHover={{ scale: 1.04, boxShadow: "0 8px 30px rgba(63,114,175,0.3)" }}
                 whileTap={{ scale: 0.96 }}
-                className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#3F72AF] dark:bg-[#3F8EFC] text-white font-semibold text-sm shadow-lg shadow-[#3F72AF]/25 dark:shadow-[#3F8EFC]/20 hover:bg-[#2C5A91] dark:hover:bg-[#2D7AE4] transition-all"
+                className="flex items-center gap-2 rounded-lg bg-[#3F72AF] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#3F72AF]/25 transition-all hover:bg-[#2C5A91] dark:bg-[#3F8EFC] dark:shadow-[#3F8EFC]/20 dark:hover:bg-[#2D7AE4]"
               >
                 View My Work
                 <ArrowRight className="w-4 h-4" />
-              </motion.button>
-              <motion.a
-                href="/resume.pdf"
-                download
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                className="flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-[#DBE2EF] dark:border-[#1F2937] text-[#112D4E] dark:text-[#E5E7EB] font-semibold text-sm hover:border-[#3F72AF] dark:hover:border-[#3F8EFC] hover:text-[#3F72AF] dark:hover:text-[#3F8EFC] transition-all"
-              >
-                <Download className="w-4 h-4" />
-                Download CV
+              </MagneticButton>
+              <motion.a href="/resume.pdf" download whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+                <MagneticButton className="flex items-center gap-2 rounded-lg border border-[#3F72AF]/20 bg-white/50 px-6 py-3 text-sm font-semibold text-[#112D4E] transition-all hover:border-[#3F72AF] hover:text-[#3F72AF] dark:border-[#3F8EFC]/20 dark:bg-[#121A27]/60 dark:text-[#E5E7EB] dark:hover:border-[#3F8EFC] dark:hover:text-[#3F8EFC]">
+                  <Download className="w-4 h-4" />
+                  Download CV
+                </MagneticButton>
               </motion.a>
             </motion.div>
 
@@ -149,7 +139,7 @@ export default function Hero() {
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.15, y: -2 }}
                     whileTap={{ scale: 0.9 }}
-                    className="w-9 h-9 rounded-xl bg-[#DBE2EF] dark:bg-[#1F2937] flex items-center justify-center text-[#112D4E]/60 dark:text-[#9CA3AF] hover:text-[#3F72AF] dark:hover:text-[#3F8EFC] hover:bg-[#3F72AF]/10 dark:hover:bg-[#3F8EFC]/10 transition-all"
+                    className="w-9 h-9 rounded-lg bg-white/60 dark:bg-[#121A27] flex items-center justify-center text-[#112D4E]/60 dark:text-[#9CA3AF] hover:text-[#3F72AF] dark:hover:text-[#3F8EFC] hover:bg-[#3F72AF]/10 dark:hover:bg-[#3F8EFC]/10 transition-all"
                     aria-label={label}
                   >
                     <Icon className="w-4 h-4" />
@@ -225,13 +215,13 @@ export default function Hero() {
               <motion.div
                 animate={{ y: [-4, 4, -4] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-3 -left-6 px-3 py-2 rounded-2xl bg-white dark:bg-[#1F2937] shadow-xl shadow-black/10 dark:shadow-black/40 border border-[#DBE2EF] dark:border-[#374151]"
+                className="absolute -bottom-3 -left-6 rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 shadow-xl shadow-black/10 dark:border-[#374151] dark:bg-[#121A27] dark:shadow-black/40"
               >
                 <p className="font-body text-xs font-semibold text-[#112D4E] dark:text-[#E5E7EB]">
                   Full Stack Developer
                 </p>
                 <p className="font-body text-[10px] text-[#112D4E]/50 dark:text-[#9CA3AF]">
-                  2+ yrs experience
+                  <CountUp value={2} suffix="+" /> yrs experience
                 </p>
               </motion.div>
             </motion.div>
@@ -250,10 +240,10 @@ export default function Hero() {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.8 + i * 0.1 }}
                   whileHover={{ scale: 1.04, y: -2 }}
-                  className="p-4 rounded-2xl bg-[#DBE2EF] dark:bg-[#1F2937] border border-white/60 dark:border-[#374151]/50 shadow-sm"
+                  className="rounded-lg border border-white/60 bg-white/65 p-4 shadow-sm dark:border-[#374151]/50 dark:bg-[#121A27]/80"
                 >
                   <p className="font-display text-2xl text-[#3F72AF] dark:text-[#3F8EFC] font-bold">
-                    {stat.value}
+                    <CountUp value={stat.value} suffix={stat.suffix} />
                   </p>
                   <p className="font-body text-xs text-[#112D4E]/60 dark:text-[#9CA3AF] mt-0.5">
                     {stat.label}

@@ -68,7 +68,7 @@ function ServiceCard({ service, i }: { service: (typeof services)[0]; i: number 
       className="relative text-center group cursor-default"
     >
       {/* Icon */}
-      <div className="w-10 h-10 rounded-2xl bg-[#3F72AF]/20 border border-[#3F72AF]/30 flex items-center justify-center mx-auto mb-3 transition-all duration-300 group-hover:bg-[#3F72AF]/40 group-hover:shadow-lg group-hover:shadow-[#3F72AF]/20">
+      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-[#3F72AF]/30 bg-[#3F72AF]/20 transition-all duration-300 group-hover:bg-[#3F72AF]/40 group-hover:shadow-lg group-hover:shadow-[#3F72AF]/20">
         <service.icon className="w-5 h-5 text-[#3F72AF]" />
       </div>
 
@@ -90,7 +90,7 @@ function ServiceCard({ service, i }: { service: (typeof services)[0]; i: number 
             {/* Glass card */}
             <div
               className="
-        relative px-3.5 py-2.5 rounded-xl shadow-2xl
+        relative px-3.5 py-2.5 rounded-lg shadow-2xl
         bg-light-surface/90 border border-light-primary/20 shadow-light-text/10
         dark:bg-dark-surface/90 dark:border-white/10 dark:shadow-black/40
         backdrop-blur-xl
@@ -99,7 +99,7 @@ function ServiceCard({ service, i }: { service: (typeof services)[0]; i: number 
               {/* Inner highlight */}
               <div
                 className="
-          absolute inset-0 rounded-xl pointer-events-none
+          absolute inset-0 rounded-lg pointer-events-none
           bg-linear-to-b from-white/40 to-transparent
           dark:from-white/5 dark:to-transparent
         "
@@ -143,7 +143,7 @@ function ServiceCard({ service, i }: { service: (typeof services)[0]; i: number 
 
 export default function Services() {
   return (
-    <section className="py-16 bg-[#112D4E] dark:bg-[#0D1B2E] relative overflow-visible">
+    <section className="relative overflow-visible bg-[#112D4E] py-16 dark:bg-[#0B1220]">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(63,114,175,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(63,114,175,0.08)_1px,transparent_1px)] bg-size-[40px_40px]" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">

@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Mail, MapPin, Phone, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { Input } from "./ui/input";
+import { useCursorHoverProps } from "@/hooks/useCursor";
 
 const contactInfo = [
   {
@@ -16,8 +18,8 @@ const contactInfo = [
 ];
 
 const fadeUp = {
-  inactive: { opacity: 0, y: 24 },
-  active: (i: number) => ({
+  hidden: { opacity: 0, y: 24 },
+  show: (i: number) => ({
     opacity: 1,
     y: 0,
     transition: { duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] as const },
@@ -53,6 +55,7 @@ function validate(data: FormData): Errors {
 }
 
 export default function Contact() {
+  const cursorHover = useCursorHoverProps();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
@@ -94,7 +97,7 @@ export default function Contact() {
   };
 
   const inputClass = (field: keyof FormData) =>
-    `w-full px-4 py-3 rounded-xl font-body text-sm bg-white/60 dark:bg-[#121212]/60 border transition-all outline-none placeholder:text-[#112D4E]/30 dark:placeholder:text-[#9CA3AF]/40 text-[#112D4E] dark:text-[#E5E7EB] focus:ring-2 focus:ring-[#3F72AF]/30 dark:focus:ring-[#3F8EFC]/30 ${
+    `w-full px-4 py-3 rounded-lg font-body text-sm bg-white/60 dark:bg-[#080D14]/60 border transition-all outline-none placeholder:text-[#112D4E]/30 dark:placeholder:text-[#9CA3AF]/40 text-[#112D4E] dark:text-[#E5E7EB] focus:ring-2 focus:ring-[#3F72AF]/30 dark:focus:ring-[#3F8EFC]/30 ${
       touched[field] && errors[field]
         ? "border-red-400 dark:border-red-500 focus:border-red-400"
         : touched[field] && !errors[field]
@@ -103,9 +106,9 @@ export default function Contact() {
     }`;
 
   return (
-    <section id="contact" className="py-24 bg-[#DBE2EF]/20 dark:bg-[#1F2937]/20 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#3F72AF]/5 dark:bg-[#3F8EFC]/5 blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-[#DBE2EF]/60 dark:bg-[#1F2937]/60 blur-3xl" />
+    <section id="contact" className="relative overflow-hidden bg-[#DBE2EF]/20 py-24 dark:bg-[#121A27]/35">
+      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[#3F72AF]/25 to-transparent dark:via-[#3F8EFC]/25" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-[#3F72AF]/5 to-transparent dark:from-[#3F8EFC]/5" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative" ref={ref}>
         <motion.div
@@ -138,7 +141,7 @@ export default function Contact() {
           animate={inView ? "show" : "hidden"}
           className="font-body text-[#112D4E]/60 dark:text-[#9CA3AF] max-w-lg mb-12"
         >
-          Don't hesitate to drop me an email or contact me via my social profiles 👋
+          Don't hesitate to drop me an email or contact me via my social profiles.
         </motion.p>
 
         <div className="grid lg:grid-cols-5 gap-10">
@@ -154,9 +157,9 @@ export default function Contact() {
                   initial="hidden"
                   animate={inView ? "show" : "hidden"}
                   whileHover={{ x: 4 }}
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/60 dark:bg-[#1F2937]/60 border border-[#DBE2EF] dark:border-[#374151]/50 hover:border-[#3F72AF]/30 dark:hover:border-[#3F8EFC]/30 transition-all group"
+                  className="group flex items-center gap-4 rounded-lg border border-[#DBE2EF] bg-white/60 p-4 transition-all hover:border-[#3F72AF]/30 dark:border-[#374151]/50 dark:bg-[#121A27]/70 dark:hover:border-[#3F8EFC]/30"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#3F72AF]/10 dark:bg-[#3F8EFC]/10 flex items-center justify-center group-hover:bg-[#3F72AF]/20 dark:group-hover:bg-[#3F8EFC]/20 transition-all">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#3F72AF]/10 transition-all group-hover:bg-[#3F72AF]/20 dark:bg-[#3F8EFC]/10 dark:group-hover:bg-[#3F8EFC]/20">
                     <item.icon className="w-4 h-4 text-[#3F72AF] dark:text-[#3F8EFC]" />
                   </div>
                   <div>
@@ -175,7 +178,7 @@ export default function Contact() {
               variants={fadeUp}
               initial="hidden"
               animate={inView ? "show" : "hidden"}
-              className="p-5 rounded-2xl bg-linear-to-br from-[#3F72AF]/10 to-[#DBE2EF]/60 dark:from-[#3F8EFC]/10 dark:to-[#1F2937] border border-[#3F72AF]/20 dark:border-[#3F8EFC]/20"
+              className="rounded-lg border border-[#3F72AF]/20 bg-linear-to-br from-[#3F72AF]/10 to-white/60 p-5 dark:border-[#3F8EFC]/20 dark:from-[#3F8EFC]/10 dark:to-[#121A27]"
             >
               <div className="flex items-center gap-2 mb-2">
                 <span className="relative flex h-2 w-2">
@@ -206,7 +209,7 @@ export default function Contact() {
                   key="success"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="h-full min-h-100 flex flex-col items-center justify-center text-center p-8 rounded-2xl bg-white/60 dark:bg-[#1F2937]/60 border border-[#DBE2EF] dark:border-[#374151]/50"
+                  className="flex h-full min-h-100 flex-col items-center justify-center rounded-lg border border-[#DBE2EF] bg-white/60 p-8 text-center dark:border-[#374151]/50 dark:bg-[#121A27]/70"
                 >
                   <motion.div
                     initial={{ scale: 0 }}
@@ -223,7 +226,7 @@ export default function Contact() {
                   </p>
                   <button
                     onClick={() => setFormState("idle")}
-                    className="px-6 py-2.5 rounded-xl bg-[#3F72AF] dark:bg-[#3F8EFC] text-white text-sm font-semibold hover:bg-[#2C5A91] dark:hover:bg-[#2D7AE4] transition-all"
+                    className="rounded-lg bg-[#3F72AF] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#2C5A91] dark:bg-[#3F8EFC] dark:hover:bg-[#2D7AE4]"
                   >
                     Send another message
                   </button>
@@ -232,14 +235,14 @@ export default function Contact() {
                 <motion.form
                   key="form"
                   onSubmit={handleSubmit}
-                  className="space-y-4 p-6 rounded-2xl bg-white/60 dark:bg-[#1F2937]/60 border border-[#DBE2EF] dark:border-[#374151]/50"
+                  className="space-y-4 rounded-lg border border-[#DBE2EF] bg-white/60 p-6 shadow-sm shadow-[#3F72AF]/5 dark:border-[#374151]/50 dark:bg-[#121A27]/70"
                 >
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label className="font-body text-xs font-medium text-[#112D4E]/60 dark:text-[#9CA3AF] mb-1.5 block">
                         Full Name
                       </label>
-                      <input
+                      <Input
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
@@ -257,7 +260,7 @@ export default function Contact() {
                       <label className="font-body text-xs font-medium text-[#112D4E]/60 dark:text-[#9CA3AF] mb-1.5 block">
                         Email Address
                       </label>
-                      <input
+                      <Input
                         name="email"
                         type="email"
                         value={formData.email}
@@ -278,7 +281,7 @@ export default function Contact() {
                     <label className="font-body text-xs font-medium text-[#112D4E]/60 dark:text-[#9CA3AF] mb-1.5 block">
                       Subject
                     </label>
-                    <input
+                    <Input
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
@@ -298,6 +301,7 @@ export default function Contact() {
                       Message
                     </label>
                     <textarea
+                      {...cursorHover("text")}
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
@@ -318,7 +322,7 @@ export default function Contact() {
                     disabled={formState === "loading"}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-[#3F72AF] dark:bg-[#3F8EFC] text-white font-semibold text-sm shadow-lg shadow-[#3F72AF]/20 dark:shadow-[#3F8EFC]/15 hover:bg-[#2C5A91] dark:hover:bg-[#2D7AE4] transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#3F72AF] py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#3F72AF]/20 transition-all hover:bg-[#2C5A91] disabled:cursor-not-allowed disabled:opacity-70 dark:bg-[#3F8EFC] dark:shadow-[#3F8EFC]/15 dark:hover:bg-[#2D7AE4]"
                   >
                     {formState === "loading" ? (
                       <>

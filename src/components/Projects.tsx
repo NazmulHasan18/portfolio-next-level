@@ -1,20 +1,74 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { ExternalLink, GitBranch, Eye, X, Globe, Server } from "lucide-react";
+import {
+  ExternalLink,
+  GitBranch,
+  Eye,
+  X,
+  Globe,
+  Server,
+  LucideGitBranch,
+  ServerIcon,
+  Code,
+} from "lucide-react";
+import Image from "next/image";
+import { useCursorHoverProps } from "@/hooks/useCursor";
+import ProjectsBackground from "./interactive/ProjectsBackground";
 
 const categories = ["All", "Full Stack", "Frontend"];
 
 const projects = [
   {
+    id: 5,
+    title: "MediBridge - Unified Healthcare Platform",
+    image: "/projects/medibridge-patient.png",
+    description:
+      "MediBridge is a healthcare appointment and care-management web app focused on connecting patients with doctors and simplifying the booking experience. It combines a public-facing medical website with role-based dashboards for patients, doctors, and administrators.",
+    category: "Full Stack",
+    tags: [
+      "Next.js",
+      "Role-based Access Control",
+      "TanStack Query",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "JWT Authentication",
+      "bcryptjs",
+      "Zod Validation",
+      "Cloudinary",
+      "Redis",
+      "RabbitMQ",
+    ],
+    color: "from-blue-500/20 to-[#DBE2EF]",
+    darkColor: "dark:from-blue-500/10 dark:to-[#1F2937]",
+    accent: "#3F72AF",
+    year: "2025",
+    liveUrl: "https://medibridge-patient.vercel.app",
+    clientUrl: "https://github.com/NazmulHasan18/medibridge-patient",
+    serverUrl: "https://github.com/NazmulHasan18/medibridge-api",
+    features: [
+      "Unified role-based system supporting Patient, Doctor, and Admin dashboards with secure access control.",
+      "JWT-based authentication with bcryptjs for secure password hashing and session handling.",
+      "Structured backend built with Express.js and PostgreSQL using Prisma ORM for database management.",
+      "Input validation and schema enforcement using Zod for safer API handling.",
+      "Cloudinary integration for image upload and media management.",
+      "Redis caching implemented to optimize performance and reduce database load.",
+      "RabbitMQ-based architecture prepared for background jobs and scalable asynchronous processing.",
+      "Appointment booking, user registration, and role-based navigation system.",
+      "AI assistant widget support for appointment-related interactions.",
+    ],
+  },
+  {
     id: 1,
     title: "Translingua Institute",
     image: "https://i.ibb.co/HpFTRjf/Translingua.jpg",
     description:
-      "A language learning website where students can enroll in summer camp classes remotely and learn languages online.",
+      "A full-stack language learning platform designed for students who want to enroll in online summer camp classes from anywhere. The platform offers a polished experience with secure authentication, role-based dashboards, and smooth payment flow for course enrollment.",
     category: "Full Stack",
-    tags: ["React", "Node.js", "Stripe", "JWT", "MongoDB"],
+    tags: ["React", "Node.js", "Stripe", "Firebase", "Express.js", "MongoDB"],
     color: "from-[#3F72AF]/20 to-[#DBE2EF]",
     darkColor: "dark:from-[#3F8EFC]/10 dark:to-[#1F2937]",
     accent: "#3F72AF",
@@ -23,9 +77,12 @@ const projects = [
     clientUrl: "https://github.com/NazmulHasan18/Translingua-client",
     serverUrl: "https://github.com/NazmulHasan18/Translingua-server",
     features: [
-      "Stripe JS payment integration to collect enrollment fees, with transaction IDs stored server-side.",
-      "JSON Web Token (JWT) verification to authenticate valid users across protected routes.",
-      "Three-role system (Admin, Instructor, Student) with distinct dashboards, validations, and route guards.",
+      "Stripe-based payment system for course enrollment with secure transaction handling.",
+      "JWT authentication to protect routes and verify authorized users.",
+      "Role-based access for Admin, Instructor, and Student users.",
+      "Dedicated dashboards with different interfaces and permissions for each role.",
+      "Responsive UI with modern styling and smooth user experience across devices.",
+      "Server-side data handling for managing users, classes, and enrollment records.",
     ],
   },
   {
@@ -33,7 +90,7 @@ const projects = [
     title: "Taste Haven",
     image: "https://i.ibb.co/ngjhQHB/Taste-haven.jpg",
     description:
-      "A Bangladeshi cuisine restaurant website showcasing recipes from master chefs with a rich, immersive UI.",
+      "A visually rich restaurant website focused on Bangladeshi cuisine, where visitors can explore chef profiles, discover recipes, and enjoy a modern browsing experience. The project combines a attractive UI with practical features like authentication and favorites.",
     category: "Full Stack",
     tags: ["React", "Firebase", "Node.js", "MongoDB"],
     color: "from-emerald-500/20 to-[#DBE2EF]",
@@ -44,9 +101,12 @@ const projects = [
     clientUrl: "https://github.com/NazmulHasan18/taste-haven-client",
     serverUrl: "https://github.com/NazmulHasan18/taste-haven-server",
     features: [
-      "Fully responsive home page for smooth mobile and desktop viewing with great user experience.",
-      "Beautiful carousel banner with enticing copy designed to attract and retain visitors.",
-      "Firebase authentication for secure account creation and personalized login access.",
+      "Beautiful homepage layout with banner, restaurant sections, and engaging visuals.",
+      "Chef details page showcasing individual chef profiles and signature recipes.",
+      "Favorite recipes feature so users can save dishes they love.",
+      "Firebase authentication with email, Google, and GitHub sign-in options.",
+      "Responsive design optimized for both mobile and desktop screens.",
+      "Blog section with informative content and project-related answers.",
     ],
   },
   {
@@ -54,9 +114,9 @@ const projects = [
     title: "Tiny Driver Toy",
     image: "https://i.ibb.co/tDQhBk8/Tiny-Driver-Toy.jpg",
     description:
-      "A toy car store where users can browse, review, and purchase toys. Admins can manage inventory when logged in.",
+      "A playful toy car marketplace where users can browse a wide collection of miniature vehicles, explore categories, and read product reviews. The site offers an interactive shopping experience with a clean design and user-focused features.",
     category: "Full Stack",
-    tags: ["React", "Firebase", "Node.js", "MongoDB"],
+    tags: ["React", "Firebase", "Express.js", "JWT", "Node.js", "MongoDB"],
     color: "from-amber-500/20 to-[#DBE2EF]",
     darkColor: "dark:from-amber-500/10 dark:to-[#1F2937]",
     accent: "#F59E0B",
@@ -65,9 +125,12 @@ const projects = [
     clientUrl: "https://github.com/NazmulHasan18/tiny-driver-toy-client",
     serverUrl: "https://github.com/NazmulHasan18/Tiny-driver-toy-server",
     features: [
-      "Responsive layout optimized for mobile and desktop with detailed information sections.",
-      "Interactive toy browsing experience with a playful and engaging digital interface.",
-      "Firebase authentication ensures secure account creation and browser-level user security.",
+      "Responsive toy gallery with category-based browsing and product search.",
+      "Featured products section to highlight popular toy cars.",
+      "User reviews system for sharing feedback and helping other buyers.",
+      "Wishlist support for saving favorite toys for later.",
+      "Firebase authentication for secure user registration and login.",
+      "Modern UI with smooth animations and mobile-friendly layout.",
     ],
   },
   {
@@ -91,48 +154,6 @@ const projects = [
       "Local storage used to persist applied jobs across sessions on the user's device.",
     ],
   },
-  {
-    id: 5,
-    title: "MediBridge – Unified Healthcare Platform",
-    image: "/projects/medibridge-patient.png",
-    description:
-      "A scalable hospital management platform with a unified role-based system for patients, doctors, and administrators. The platform enables authentication, role-based dashboards, appointment workflows, and secure healthcare operations.",
-    category: "Full Stack",
-    tags: [
-      "Next.js",
-      "Role-based Access Control",
-      "Redux",
-      "TanStack Query",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Prisma",
-      "JWT Authentication",
-      "bcryptjs",
-      "Zod Validation",
-      "Cloudinary",
-      "Redis",
-      "RabbitMQ",
-    ],
-    color: "from-blue-500/20 to-[#DBE2EF]",
-    darkColor: "dark:from-blue-500/10 dark:to-[#1F2937]",
-    accent: "#3F72AF",
-    year: "2025",
-    liveUrl: "https://medibridge-patient.vercel.app",
-    clientUrl: "https://github.com/NazmulHasan18/medibridge-patient",
-    serverUrl: "https://github.com/your-server-repo",
-
-    features: [
-      "Unified role-based system supporting Patient, Doctor, and Admin dashboards with secure access control.",
-      "JWT-based authentication with bcryptjs for secure password hashing and session handling.",
-      "Structured backend built with Express.js and PostgreSQL using Prisma ORM for database management.",
-      "Input validation and schema enforcement using Zod for safer API handling.",
-      "Cloudinary integration for image upload and media management.",
-      "Redis caching implemented to optimize performance and reduce database load.",
-      "RabbitMQ-based architecture prepared for background jobs and scalable asynchronous processing.",
-      "Initial implementation of appointment booking, user registration, and role-based navigation system.",
-    ],
-  },
 ];
 
 const fadeUp = {
@@ -147,6 +168,17 @@ const fadeUp = {
 type Project = (typeof projects)[0];
 
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const cursorHover = useCursorHoverProps();
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -166,10 +198,13 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         exit={{ opacity: 0, y: 16, scale: 0.97, filter: "blur(4px)" }}
         transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg z-10"
+        className="relative z-10 w-full max-w-lg"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`project-${project.id}-title`}
       >
         {/* Glass card */}
-        <div className="relative max-h-[90vh] rounded-2xl overflow-hidden border border-white/20 dark:border-white/10 shadow-2xl shadow-black/40 bg-white/80 dark:bg-[#1F2937]/80 backdrop-blur-2xl flex flex-col">
+        <div className="relative flex max-h-[90vh] flex-col overflow-hidden rounded-lg border border-white/20 bg-white/85 shadow-2xl shadow-black/40 backdrop-blur-2xl dark:border-white/10 dark:bg-[#121A27]/90">
           {/* Top accent gradient bar */}
           <div
             className="h-1 w-full"
@@ -181,9 +216,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
           {/* Screenshot */}
           <div className="relative h-52 overflow-hidden">
-            <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top" />
+            <Image
+              src={project.image}
+              alt={`${project.title} screenshot`}
+              fill
+              sizes="(max-width: 768px) 100vw, 512px"
+              className="object-cover object-top"
+              loading="lazy"
+            />
             {/* Gradient fade into card body */}
-            <div className="absolute inset-0 bg-linear-to-t from-white/90 dark:from-[#1F2937]/90 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-white/90 via-transparent to-transparent dark:from-[#121A27]/90" />
 
             {/* Floating year badge on image */}
             <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/40 backdrop-blur-sm">
@@ -193,10 +235,12 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             {/* Live site quick-link on image */}
             <a
               href={project.liveUrl}
+              {...cursorHover("demo")}
               target="_blank"
               rel="noopener noreferrer"
               className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-white backdrop-blur-sm transition-all hover:opacity-80"
               style={{ background: `${project.accent}cc` }}
+              aria-label={`Open ${project.title} live site`}
             >
               <Globe className="w-3 h-3" />
               Live
@@ -215,7 +259,10 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                   {project.category}
                 </span>
               </div>
-              <h2 className="text-2xl font-display font-semibold text-[#112D4E] dark:text-[#E5E7EB] leading-tight">
+              <h2
+                id={`project-${project.id}-title`}
+                className="text-2xl font-display font-semibold text-[#112D4E] dark:text-[#E5E7EB] leading-tight"
+              >
                 {project.title}
               </h2>
             </div>
@@ -223,6 +270,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <button
               onClick={onClose}
               className="shrink-0 mt-1 p-2 rounded-xl bg-[#DBE2EF]/60 dark:bg-[#374151]/60 hover:bg-[#DBE2EF] dark:hover:bg-[#374151] text-[#112D4E]/60 dark:text-[#9CA3AF] hover:text-[#112D4E] dark:hover:text-white transition-all"
+              aria-label="Close project details"
             >
               <X className="w-4 h-4" />
             </button>
@@ -317,6 +365,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 }
 
 function ProjectCard({ project, index, onView }: { project: Project; index: number; onView: () => void }) {
+  const cursorHover = useCursorHoverProps();
   const [hovered, setHovered] = useState(false);
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
@@ -330,18 +379,24 @@ function ProjectCard({ project, index, onView }: { project: Project; index: numb
       animate={inView ? "show" : "hidden"}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      className="group relative h-full rounded-2xl overflow-hidden border border-[#DBE2EF] dark:border-[#374151]/50 bg-white/60 dark:bg-[#1F2937]/60 hover:border-[#3F72AF]/30 dark:hover:border-[#3F8EFC]/30 transition-all duration-500 cursor-pointer flex flex-col"
+      className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border border-[#DBE2EF] bg-white/65 transition-all duration-500 hover:border-[#3F72AF]/30 dark:border-[#374151]/50 dark:bg-[#121A27]/75 dark:hover:border-[#3F8EFC]/30"
       whileHover={{ y: -6, boxShadow: `0 20px 60px ${project.accent}25` }}
     >
       {/* Card image area */}
       <div className="relative h-48 overflow-hidden">
-        <motion.img
-          src={project.image}
-          alt={project.title}
+        <motion.div
           animate={hovered ? { scale: 1.07 } : { scale: 1 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full object-cover object-top"
-        />
+          className="absolute inset-0"
+        >
+          <Image
+            src={project.image}
+            alt={`${project.title} screenshot`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover object-top"
+          />
+        </motion.div>
 
         {/* Always-on vignette */}
         <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent" />
@@ -368,10 +423,12 @@ function ProjectCard({ project, index, onView }: { project: Project; index: numb
                 transition={{ delay: 0.05, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 onClick={onView}
                 className="p-3 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-all"
+                aria-label={`View ${project.title} details`}
               >
                 <Eye className="w-4 h-4" />
               </motion.button>
               <motion.a
+                {...cursorHover("demo")}
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -379,10 +436,12 @@ function ProjectCard({ project, index, onView }: { project: Project; index: numb
                 animate={{ scale: 1, filter: "blur(0px)" }}
                 transition={{ delay: 0.1, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="p-3 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-all"
+                aria-label={`Open ${project.title} live site`}
               >
                 <ExternalLink className="w-4 h-4" />
               </motion.a>
               <motion.a
+                {...cursorHover("client")}
                 href={project.clientUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -390,9 +449,25 @@ function ProjectCard({ project, index, onView }: { project: Project; index: numb
                 animate={{ scale: 1, filter: "blur(0px)" }}
                 transition={{ delay: 0.15, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="p-3 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-all"
+                aria-label={`Open ${project.title} client repository`}
               >
                 <GitBranch className="w-4 h-4" />
               </motion.a>
+              {project.serverUrl && (
+                <motion.a
+                  {...cursorHover("server")}
+                  href={project?.serverUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ scale: 0, filter: "blur(4px)" }}
+                  animate={{ scale: 1, filter: "blur(0px)" }}
+                  transition={{ delay: 0.15, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="p-3 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-all"
+                  aria-label={`Open ${project.title} client repository`}
+                >
+                  <Code className="w-4 h-4" />
+                </motion.a>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
@@ -443,7 +518,8 @@ export default function Projects() {
   });
 
   return (
-    <section id="projects" className="py-24 bg-[#DBE2EF]/20 dark:bg-[#1F2937]/20">
+    <section id="projects" className="relative bg-[#DBE2EF]/20 py-24 dark:bg-[#121A27]/35">
+      <ProjectsBackground></ProjectsBackground>
       <div className="max-w-6xl mx-auto px-4 sm:px-6" ref={ref}>
         {/* Section label */}
         <motion.div
@@ -479,16 +555,19 @@ export default function Projects() {
             initial="hidden"
             animate={inView ? "show" : "hidden"}
             className="flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Project filters"
           >
             {categories.map((cat) => (
               <motion.button
                 key={cat}
                 onClick={() => setActive(cat)}
                 whileTap={{ scale: 0.95 }}
-                className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                aria-pressed={active === cat}
+                className={`relative flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
                   active === cat
                     ? "bg-[#3F72AF] dark:bg-[#3F8EFC] text-white shadow-md shadow-[#3F72AF]/20"
-                    : "bg-[#DBE2EF] dark:bg-[#1F2937] text-[#112D4E]/70 dark:text-[#9CA3AF] hover:text-[#3F72AF] dark:hover:text-[#3F8EFC]"
+                    : "bg-white/60 text-[#112D4E]/70 hover:text-[#3F72AF] dark:bg-[#121A27] dark:text-[#9CA3AF] dark:hover:text-[#3F8EFC]"
                 }`}
               >
                 {cat}

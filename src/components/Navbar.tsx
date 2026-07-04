@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import Image from "next/image";
+import { useCursorHoverProps } from "@/hooks/useCursor";
 
 const navLinks = [
   { label: "Home", href: "#hero" },
@@ -20,6 +21,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
+
+  const cursorHover = useCursorHoverProps();
 
   useEffect(() => {
     setMounted(true);
@@ -73,7 +76,12 @@ export default function Navbar() {
       >
         <nav className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Logo */}
-          <motion.a href="#" className="flex items-center gap-2 group" whileHover={{ scale: 1.03 }}>
+          <motion.a
+            {...cursorHover("link")}
+            href="#"
+            className="flex items-center gap-2 group"
+            whileHover={{ scale: 1.03 }}
+          >
             <Image src={"/logoNH.png"} alt="NH" width={70} height={70} />
           </motion.a>
 
@@ -84,6 +92,7 @@ export default function Navbar() {
               return (
                 <motion.button
                   key={link.href}
+                  {...cursorHover("link")}
                   onClick={() => handleNavClick(link.href)}
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -95,7 +104,7 @@ export default function Navbar() {
                     <motion.span
                       layoutId="active-pill"
                       className="
-                        absolute inset-0 rounded-xl
+                        absolute inset-0 rounded-lg
                         bg-linear-to-b
                           from-[#3F72AF]/30 to-[#3F72AF]/10
                           dark:from-[#3F8EFC]/30 dark:to-[#3F8EFC]/10
@@ -136,7 +145,7 @@ export default function Navbar() {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2 rounded-xl bg-[#DBE2EF]/60 dark:bg-[#1F2937] text-[#112D4E] dark:text-[#E5E7EB] hover:bg-[#3F72AF]/10 dark:hover:bg-[#3F8EFC]/10 transition-all"
+                className="rounded-lg bg-white/70 p-2 text-[#112D4E] transition-all hover:bg-[#3F72AF]/10 dark:bg-[#121A27] dark:text-[#E5E7EB] dark:hover:bg-[#3F8EFC]/10"
                 aria-label="Toggle theme"
               >
                 <AnimatePresence mode="wait">
@@ -169,7 +178,7 @@ export default function Navbar() {
               onClick={() => handleNavClick("#contact")}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              className="hidden sm:flex px-4 py-2 text-sm font-semibold rounded-xl bg-[#3F72AF] dark:bg-[#3F8EFC] text-white hover:bg-[#2C5A91] dark:hover:bg-[#2D7AE4] transition-all shadow-md shadow-[#3F72AF]/20 dark:shadow-[#3F8EFC]/20"
+              className="hidden rounded-lg bg-[#3F72AF] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-[#3F72AF]/20 transition-all hover:bg-[#2C5A91] dark:bg-[#3F8EFC] dark:shadow-[#3F8EFC]/20 dark:hover:bg-[#2D7AE4] sm:flex"
             >
               Hire Me
             </motion.button>
@@ -177,7 +186,8 @@ export default function Navbar() {
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 rounded-xl bg-[#DBE2EF]/60 dark:bg-[#1F2937] text-[#112D4E] dark:text-[#E5E7EB]"
+              className="rounded-lg bg-white/70 p-2 text-[#112D4E] dark:bg-[#121A27] dark:text-[#E5E7EB] md:hidden"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </motion.button>
@@ -193,7 +203,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="fixed top-16 left-4 right-4 z-40 rounded-2xl glass shadow-2xl shadow-black/10 dark:shadow-black/40 p-4 md:hidden"
+            className="fixed top-16 left-4 right-4 z-40 rounded-lg glass shadow-2xl shadow-black/10 dark:shadow-black/40 p-4 md:hidden"
           >
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => {
@@ -212,7 +222,7 @@ export default function Navbar() {
                     {isActive && (
                       <span
                         className="
-                        absolute inset-0 rounded-xl
+                        absolute inset-0 rounded-lg
                         bg-linear-to-b from-[#3F72AF]/25 to-[#3F72AF]/10
                         dark:from-[#3F8EFC]/25 dark:to-[#3F8EFC]/10
                         ring-1 ring-inset ring-[#3F72AF]/30 dark:ring-[#3F8EFC]/30
@@ -226,7 +236,7 @@ export default function Navbar() {
               })}
               <button
                 onClick={() => handleNavClick("#contact")}
-                className="mt-2 px-4 py-3 text-sm font-semibold rounded-xl bg-[#3F72AF] dark:bg-[#3F8EFC] text-white"
+                className="mt-2 rounded-lg bg-[#3F72AF] px-4 py-3 text-sm font-semibold text-white dark:bg-[#3F8EFC]"
               >
                 Hire Me
               </button>

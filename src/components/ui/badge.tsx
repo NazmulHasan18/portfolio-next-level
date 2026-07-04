@@ -10,7 +10,7 @@ const badgeVariants = cva(
         default:
           "border-transparent bg-[#3F72AF] dark:bg-[#3F8EFC] text-white shadow hover:bg-[#2C5A91] dark:hover:bg-[#2D7AE4]",
         secondary:
-          "border-transparent bg-[#DBE2EF] dark:bg-[#1F2937] text-[#112D4E] dark:text-[#E5E7EB] hover:bg-[#DBE2EF]/80 dark:hover:bg-[#374151]",
+          "border-transparent bg-[#DBE2EF] dark:bg-[#121A27] text-[#112D4E] dark:text-[#E5E7EB] hover:bg-[#DBE2EF]/80 dark:hover:bg-[#374151]",
         destructive:
           "border-transparent bg-red-500 text-white shadow hover:bg-red-600",
         outline:

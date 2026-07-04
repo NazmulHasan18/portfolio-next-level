@@ -15,6 +15,8 @@ import {
   Cloud,
   Rocket,
 } from "lucide-react";
+import { CountUp } from "./interactive/CountUp";
+import AboutBackground from "./interactive/AboutBackground";
 
 const skills = [
   // 🔵 Frontend Core
@@ -87,8 +89,8 @@ const tools = [
 ];
 
 const fadeUp = {
-  inactive: { opacity: 0, y: 24 },
-  active: (i: number) => ({
+  hidden: { opacity: 0, y: 24 },
+  show: (i: number) => ({
     opacity: 1,
     y: 0,
     transition: { duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] as const },
@@ -138,7 +140,9 @@ function SkillBar({ skill, index }: { skill: (typeof skills)[0]; index: number }
             {skill.name}
           </span>
         </div>
-        <span className="font-mono text-xs text-[#112D4E]/50 dark:text-[#9CA3AF]">{skill.level}%</span>
+        <span className="font-mono text-xs text-[#112D4E]/50 dark:text-[#9CA3AF]">
+          <CountUp value={skill.level} suffix="%" delay={index * 0.8}></CountUp>
+        </span>
       </div>
       <div className="h-1.5 rounded-full bg-[#DBE2EF] dark:bg-[#374151] overflow-hidden">
         <motion.div
@@ -159,8 +163,8 @@ export default function About() {
 
   return (
     <section id="about" className="py-24 relative overflow-hidden">
-      {/* BG accent */}
-      <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-[#3F72AF]/5 dark:bg-[#3F8EFC]/5 blur-3xl" />
+      <AboutBackground></AboutBackground>
+      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[#3F72AF]/25 to-transparent dark:via-[#3F8EFC]/25" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6" ref={ref}>
         {/* Section label */}
@@ -197,7 +201,7 @@ export default function About() {
               variants={fadeUp}
               initial="hidden"
               animate={inView ? "show" : "hidden"}
-              className="p-6 rounded-2xl bg-[#DBE2EF]/50 dark:bg-[#1F2937] border border-white/60 dark:border-[#374151]/50 mb-6"
+              className="mb-6 rounded-lg border border-white/60 bg-white/55 p-6 shadow-sm shadow-[#3F72AF]/5 dark:border-[#374151]/50 dark:bg-[#121A27]/80"
             >
               <p className="font-body text-[#112D4E]/80 dark:text-[#9CA3AF] leading-relaxed mb-4">
                 Full Stack Developer with 2+ years of experience building scalable web applications using
@@ -205,7 +209,7 @@ export default function About() {
               </p>
 
               <p className="font-body text-[#112D4E]/80 dark:text-[#9CA3AF] leading-relaxed">
-                I specialize in Next.js, React, Node.js, and MongoDB — focusing on clean architecture,
+                I specialize in Next.js, React, Node.js, and MongoDB - focusing on clean architecture,
                 performance, and seamless user experiences. I enjoy turning complex problems into simple,
                 efficient solutions.
               </p>
@@ -225,9 +229,9 @@ export default function About() {
                     initial="hidden"
                     animate={inView ? "show" : "hidden"}
                     whileHover={{ x: 6 }}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-white/60 dark:bg-[#1F2937]/60 border border-[#DBE2EF] dark:border-[#374151]/50 hover:border-[#3F72AF]/30 dark:hover:border-[#3F8EFC]/30 transition-all"
+                    className="flex items-center gap-3 rounded-lg border border-[#DBE2EF] bg-white/60 p-3 transition-all hover:border-[#3F72AF]/30 dark:border-[#374151]/50 dark:bg-[#121A27]/65 dark:hover:border-[#3F8EFC]/30"
                   >
-                    <item.icon className="w-6 h- text-[#3F72AF] dark:text-[#3F8EFC]" />
+                    <item.icon className="h-6 w-6 text-[#3F72AF] dark:text-[#3F8EFC]" />
                     <div>
                       <p className="font-body text-sm font-semibold text-[#112D4E] dark:text-[#E5E7EB]">
                         {item.role}
@@ -259,7 +263,7 @@ export default function About() {
                   <motion.span
                     key={tool}
                     whileHover={{ scale: 1.06, y: -1 }}
-                    className="px-3 py-1.5 rounded-lg bg-[#DBE2EF] dark:bg-[#1F2937] text-xs font-medium text-[#112D4E] dark:text-[#E5E7EB] border border-white/60 dark:border-[#374151]/50 cursor-default"
+                    className="cursor-default rounded-lg border border-white/60 bg-white/60 px-3 py-1.5 text-xs font-medium text-[#112D4E] dark:border-[#374151]/50 dark:bg-[#121A27]/70 dark:text-[#E5E7EB]"
                   >
                     {tool}
                   </motion.span>

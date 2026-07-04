@@ -4,6 +4,8 @@ import { DM_Serif_Display, DM_Sans, DM_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ScrollProgress from "@/components/ScrollProgress";
 import CursorGlow from "@/components/CursorGlow";
+import { CursorProvider } from "@/hooks/useCursor";
+import { CustomCursor } from "@/components/interactive/CustomCursor";
 
 const dmSerif = DM_Serif_Display({
   subsets: ["latin"],
@@ -76,21 +78,21 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${dmSerif.variable} ${dmSans.variable} ${dmMono.variable} antialiased font-body min-h-screen bg-[#F9F7F7] dark:bg-dark-bg transition-colors duration-300`}
+        className={`${dmSerif.variable} ${dmSans.variable} ${dmMono.variable} antialiased font-body min-h-screen bg-[#F9F7F7] dark:bg-[#080D14] transition-colors duration-300`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem={false}
           disableTransitionOnChange={false}
         >
-          <ScrollProgress />
-          <CursorGlow />
-          {children}
+          <CursorProvider>
+            <CustomCursor />
+            <ScrollProgress />
+            {children}
+          </CursorProvider>
         </ThemeProvider>
       </body>
     </html>
   );
 }
-
-

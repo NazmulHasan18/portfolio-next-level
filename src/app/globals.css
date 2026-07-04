@@ -16,8 +16,8 @@
   --color-light-primary-hover: #2c5a91;
   --color-light-text: #112d4e;
 
-  --color-dark-bg: #121212;
-  --color-dark-surface: #1f2937;
+  --color-dark-bg: #080d14;
+  --color-dark-surface: #121a27;
   --color-dark-primary: #3f8efc;
   --color-dark-text: #e5e7eb;
   --color-dark-secondary: #9ca3af;
@@ -26,7 +26,7 @@
 /* ─── Base layer ─── */
 @layer base {
   * {
-    border-color: #e5e7eb; /* replaces @apply border-gray-200 */
+    border-color: #e5e7eb;
     scroll-behavior: smooth;
   }
 
@@ -37,7 +37,10 @@
 
   /* Light mode body */
   body {
-    background-color: #f9f7f7;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 18% 10%, rgba(63, 114, 175, 0.12), transparent 28rem),
+      linear-gradient(180deg, #f9f7f7 0%, #eef3fb 48%, #f9f7f7 100%);
     color: #112d4e;
     font-family: var(--font-body);
     transition:
@@ -47,7 +50,10 @@
 
   /* Dark mode body — uses .dark class via @variant above */
   .dark body {
-    background-color: #121212;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(63, 142, 252, 0.15), transparent 30rem),
+      radial-gradient(circle at 82% 32%, rgba(16, 185, 129, 0.08), transparent 24rem),
+      linear-gradient(180deg, #080d14 0%, #0c1420 44%, #080d14 100%);
     color: #e5e7eb;
   }
 
@@ -55,11 +61,27 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    outline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3f72af;
+  }
+
+  .dark :focus-visible {
+    outline-color: #60a5fa;
   }
 
   /* Dark mode border override */
   .dark * {
-    border-color: #1f2937;
+    border-color: #243246;
   }
 
   /* Scrollbar */
@@ -141,11 +163,12 @@
   .glass {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    background-color: rgba(255, 255, 255, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.28);
   }
   .dark .glass {
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: rgba(8, 13, 20, 0.72);
+    border-color: rgba(148, 163, 184, 0.16);
   }
 
   /* Glow */
@@ -232,4 +255,15 @@
 /* ─── Magnetic zone ─── */
 .magnetic-zone {
   transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
