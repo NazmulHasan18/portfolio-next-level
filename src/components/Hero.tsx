@@ -116,7 +116,12 @@ export default function Hero() {
                 View My Work
                 <ArrowRight className="w-4 h-4" />
               </MagneticButton>
-              <motion.a href="/resume.pdf" download whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+              <motion.a
+                href="https://drive.google.com/file/d/1GtOFp7Jg7yP4Aee57Nu5ESmY8jxhEY7_/view?usp=drive_link"
+                download
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+              >
                 <MagneticButton className="flex items-center gap-2 rounded-lg border border-[#3F72AF]/20 bg-white/50 px-6 py-3 text-sm font-semibold text-[#112D4E] transition-all hover:border-[#3F72AF] hover:text-[#3F72AF] dark:border-[#3F8EFC]/20 dark:bg-[#121A27]/60 dark:text-[#E5E7EB] dark:hover:border-[#3F8EFC] dark:hover:text-[#3F8EFC]">
                   <Download className="w-4 h-4" />
                   Download CV

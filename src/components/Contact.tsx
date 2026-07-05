@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { Mail, MapPin, Phone, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { Mail, MapPin, Phone, Send, CheckCircle2, AlertCircle, Loader2, CircleX } from "lucide-react";
 import { Input } from "./ui/input";
 import { useCursorHoverProps } from "@/hooks/useCursor";
 
@@ -81,19 +81,34 @@ export default function Contact() {
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const allTouched = { name: true, email: true, subject: true, message: true };
-    setTouched(allTouched);
-    const newErrors = validate(formData);
-    setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return;
+    try {
+      e.preventDefault();
+      const allTouched = { name: true, email: true, subject: true, message: true };
+      setTouched(allTouched);
+      const newErrors = validate(formData);
+      setErrors(newErrors);
+      if (Object.keys(newErrors).length > 0) return;
 
-    setFormState("loading");
-    // Simulate API call
-    await new Promise((r) => setTimeout(r, 1800));
-    setFormState("success");
-    setFormData({ name: "", email: "", subject: "", message: "" });
-    setTouched({});
+      setFormState("loading");
+      // Simulate API call
+      // await new Promise((r) => setTimeout(r, 1800));
+      const data = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!data.ok) {
+        throw new Error("Failed to send email");
+      }
+      setFormState("success");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      setTouched({});
+    } catch (error) {
+      setFormState("error");
+    }
   };
 
   const inputClass = (field: keyof FormData) =>
@@ -229,6 +244,33 @@ export default function Contact() {
                     className="rounded-lg bg-[#3F72AF] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#2C5A91] dark:bg-[#3F8EFC] dark:hover:bg-[#2D7AE4]"
                   >
                     Send another message
+                  </button>
+                </motion.div>
+              ) : formState === "error" ? (
+                <motion.div
+                  key="error"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex h-full min-h-100 flex-col items-center justify-center rounded-lg border border-[#DBE2EF] bg-white/60 p-8 text-center dark:border-[#374151]/50 dark:bg-[#121A27]/70"
+                >
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", stiffness: 200, delay: 0.1 }}
+                  >
+                    <CircleX className="w-16 h-16 text-red-500 mb-4" />
+                  </motion.div>
+                  <h3 className="font-display text-2xl text-[#112D4E] dark:text-[#E5E7EB] mb-2">
+                    Message Sent Failed!
+                  </h3>
+                  <p className="font-body text-sm text-[#112D4E]/60 dark:text-[#9CA3AF] mb-6">
+                    Sorry, there was an error sending your message. Please try again later.
+                  </p>
+                  <button
+                    onClick={() => setFormState("idle")}
+                    className="rounded-lg bg-[#3F72AF] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#2C5A91] dark:bg-[#3F8EFC] dark:hover:bg-[#2D7AE4]"
+                  >
+                    Try again
                   </button>
                 </motion.div>
               ) : (
