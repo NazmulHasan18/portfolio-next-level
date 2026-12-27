@@ -112,18 +112,18 @@ export default function Contact() {
   };
 
   const inputClass = (field: keyof FormData) =>
-    `w-full px-4 py-3 rounded-lg font-body text-sm bg-white/60 dark:bg-[#080D14]/60 border transition-all outline-none placeholder:text-[#112D4E]/30 dark:placeholder:text-[#9CA3AF]/40 text-[#112D4E] dark:text-[#E5E7EB] focus:ring-2 focus:ring-[#3F72AF]/30 dark:focus:ring-[#3F8EFC]/30 ${
+    `w-full px-4 py-3 rounded-lg font-body text-sm bg-white/60 dark:bg-dark-bg/60 border transition-all outline-none placeholder:text-light-text/30 dark:placeholder:text-gray-400/40 text-light-text dark:text-gray-200 focus:ring-2 focus:ring-light-primary/30 dark:focus:ring-dark-primary/30 ${
       touched[field] && errors[field]
         ? "border-red-400 dark:border-red-500 focus:border-red-400"
         : touched[field] && !errors[field]
           ? "border-emerald-400 dark:border-emerald-500 focus:border-emerald-400"
-          : "border-[#DBE2EF] dark:border-[#374151] focus:border-[#3F72AF] dark:focus:border-[#3F8EFC]"
+          : "border-light-surface dark:border-gray-700 focus:border-light-primary dark:focus:border-dark-primary"
     }`;
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[#DBE2EF]/20 py-24 dark:bg-[#121A27]/35">
-      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[#3F72AF]/25 to-transparent dark:via-[#3F8EFC]/25" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-[#3F72AF]/5 to-transparent dark:from-[#3F8EFC]/5" />
+    <section id="contact" className="relative overflow-hidden bg-light-surface/20 py-24 dark:bg-dark-surface/35">
+      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-light-primary/25 to-transparent dark:via-dark-primary/25" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-light-primary/5 to-transparent dark:from-dark-primary/5" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative" ref={ref}>
         <motion.div
@@ -133,8 +133,8 @@ export default function Contact() {
           animate={inView ? "show" : "hidden"}
           className="flex items-center gap-3 mb-4"
         >
-          <div className="h-px w-10 bg-[#3F72AF] dark:bg-[#3F8EFC]" />
-          <span className="font-body text-xs font-semibold uppercase tracking-widest text-[#3F72AF] dark:text-[#3F8EFC]">
+          <div className="h-px w-10 bg-light-primary dark:bg-dark-primary" />
+          <span className="font-body text-xs font-semibold uppercase tracking-widest text-light-primary dark:text-dark-primary">
             Contact
           </span>
         </motion.div>
@@ -144,9 +144,9 @@ export default function Contact() {
           variants={fadeUp}
           initial="hidden"
           animate={inView ? "show" : "hidden"}
-          className="font-display text-4xl sm:text-5xl text-[#112D4E] dark:text-[#E5E7EB] mb-4"
+          className="font-display text-4xl sm:text-5xl text-light-text dark:text-gray-200 mb-4"
         >
-          Let's <span className="italic text-[#3F72AF] dark:text-[#3F8EFC]">Talk.</span>
+          Let's <span className="italic text-light-primary dark:text-dark-primary">Talk.</span>
         </motion.h2>
 
         <motion.p
@@ -154,7 +154,7 @@ export default function Contact() {
           variants={fadeUp}
           initial="hidden"
           animate={inView ? "show" : "hidden"}
-          className="font-body text-[#112D4E]/60 dark:text-[#9CA3AF] max-w-lg mb-12"
+          className="font-body text-light-text/60 dark:text-gray-400 max-w-lg mb-12"
         >
           Don't hesitate to drop me an email or contact me via my social profiles.
         </motion.p>
@@ -172,14 +172,14 @@ export default function Contact() {
                   initial="hidden"
                   animate={inView ? "show" : "hidden"}
                   whileHover={{ x: 4 }}
-                  className="group flex items-center gap-4 rounded-lg border border-[#DBE2EF] bg-white/60 p-4 transition-all hover:border-[#3F72AF]/30 dark:border-[#374151]/50 dark:bg-[#121A27]/70 dark:hover:border-[#3F8EFC]/30"
+                  className="glass-card group flex items-center gap-4 rounded-lg border border-light-surface bg-white/60 p-4 transition-all hover:border-light-primary/30 dark:border-gray-700/50 dark:bg-dark-surface/70 dark:hover:border-dark-primary/30"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#3F72AF]/10 transition-all group-hover:bg-[#3F72AF]/20 dark:bg-[#3F8EFC]/10 dark:group-hover:bg-[#3F8EFC]/20">
-                    <item.icon className="w-4 h-4 text-[#3F72AF] dark:text-[#3F8EFC]" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-light-primary/10 transition-all group-hover:bg-light-primary/20 dark:bg-dark-primary/10 dark:group-hover:bg-dark-primary/20">
+                    <item.icon className="w-4 h-4 text-light-primary dark:text-dark-primary" />
                   </div>
                   <div>
-                    <p className="font-body text-xs text-[#112D4E]/40 dark:text-[#9CA3AF]/60">{item.label}</p>
-                    <p className="font-body text-sm font-medium text-[#112D4E] dark:text-[#E5E7EB]">
+                    <p className="font-body text-xs text-light-text/40 dark:text-gray-400/60">{item.label}</p>
+                    <p className="font-body text-sm font-medium text-light-text dark:text-gray-200">
                       {item.value}
                     </p>
                   </div>
@@ -193,7 +193,7 @@ export default function Contact() {
               variants={fadeUp}
               initial="hidden"
               animate={inView ? "show" : "hidden"}
-              className="rounded-lg border border-[#3F72AF]/20 bg-linear-to-br from-[#3F72AF]/10 to-white/60 p-5 dark:border-[#3F8EFC]/20 dark:from-[#3F8EFC]/10 dark:to-[#121A27]"
+              className="glass-card rounded-lg border border-light-primary/20 bg-linear-to-br from-light-primary/10 to-white/60 p-5 dark:border-dark-primary/20 dark:from-dark-primary/10 dark:to-dark-surface"
             >
               <div className="flex items-center gap-2 mb-2">
                 <span className="relative flex h-2 w-2">
@@ -204,7 +204,7 @@ export default function Contact() {
                   Available Now
                 </p>
               </div>
-              <p className="font-body text-sm text-[#112D4E]/70 dark:text-[#9CA3AF] leading-relaxed">
+              <p className="font-body text-sm text-light-text/70 dark:text-gray-400 leading-relaxed">
                 I'm currently open to freelance projects and full-time opportunities. Response time: 24hrs.
               </p>
             </motion.div>
@@ -224,7 +224,7 @@ export default function Contact() {
                   key="success"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="flex h-full min-h-100 flex-col items-center justify-center rounded-lg border border-[#DBE2EF] bg-white/60 p-8 text-center dark:border-[#374151]/50 dark:bg-[#121A27]/70"
+                  className="glass-card flex h-full min-h-100 flex-col items-center justify-center rounded-lg border border-light-surface bg-white/60 p-8 text-center dark:border-gray-700/50 dark:bg-dark-surface/70"
                 >
                   <motion.div
                     initial={{ scale: 0 }}
@@ -233,15 +233,15 @@ export default function Contact() {
                   >
                     <CheckCircle2 className="w-16 h-16 text-emerald-500 mb-4" />
                   </motion.div>
-                  <h3 className="font-display text-2xl text-[#112D4E] dark:text-[#E5E7EB] mb-2">
+                  <h3 className="font-display text-2xl text-light-text dark:text-gray-200 mb-2">
                     Message Sent!
                   </h3>
-                  <p className="font-body text-sm text-[#112D4E]/60 dark:text-[#9CA3AF] mb-6">
+                  <p className="font-body text-sm text-light-text/60 dark:text-gray-400 mb-6">
                     Thanks for reaching out. I'll get back to you within 24 hours.
                   </p>
                   <button
                     onClick={() => setFormState("idle")}
-                    className="rounded-lg bg-[#3F72AF] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#2C5A91] dark:bg-[#3F8EFC] dark:hover:bg-[#2D7AE4]"
+                    className="rounded-lg bg-light-primary px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-light-primary-hover dark:bg-dark-primary dark:text-dark-bg dark:hover:bg-dark-primary-hover"
                   >
                     Send another message
                   </button>
@@ -251,7 +251,7 @@ export default function Contact() {
                   key="error"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="flex h-full min-h-100 flex-col items-center justify-center rounded-lg border border-[#DBE2EF] bg-white/60 p-8 text-center dark:border-[#374151]/50 dark:bg-[#121A27]/70"
+                  className="glass-card flex h-full min-h-100 flex-col items-center justify-center rounded-lg border border-light-surface bg-white/60 p-8 text-center dark:border-gray-700/50 dark:bg-dark-surface/70"
                 >
                   <motion.div
                     initial={{ scale: 0 }}
@@ -260,15 +260,15 @@ export default function Contact() {
                   >
                     <CircleX className="w-16 h-16 text-red-500 mb-4" />
                   </motion.div>
-                  <h3 className="font-display text-2xl text-[#112D4E] dark:text-[#E5E7EB] mb-2">
+                  <h3 className="font-display text-2xl text-light-text dark:text-gray-200 mb-2">
                     Message Sent Failed!
                   </h3>
-                  <p className="font-body text-sm text-[#112D4E]/60 dark:text-[#9CA3AF] mb-6">
+                  <p className="font-body text-sm text-light-text/60 dark:text-gray-400 mb-6">
                     Sorry, there was an error sending your message. Please try again later.
                   </p>
                   <button
                     onClick={() => setFormState("idle")}
-                    className="rounded-lg bg-[#3F72AF] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#2C5A91] dark:bg-[#3F8EFC] dark:hover:bg-[#2D7AE4]"
+                    className="rounded-lg bg-light-primary px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-light-primary-hover dark:bg-dark-primary dark:text-dark-bg dark:hover:bg-dark-primary-hover"
                   >
                     Try again
                   </button>
@@ -277,11 +277,11 @@ export default function Contact() {
                 <motion.form
                   key="form"
                   onSubmit={handleSubmit}
-                  className="space-y-4 rounded-lg border border-[#DBE2EF] bg-white/60 p-6 shadow-sm shadow-[#3F72AF]/5 dark:border-[#374151]/50 dark:bg-[#121A27]/70"
+                  className="glass-card space-y-4 rounded-lg border border-light-surface bg-white/60 p-6 shadow-sm shadow-light-primary/5 dark:border-gray-700/50 dark:bg-dark-surface/70"
                 >
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="font-body text-xs font-medium text-[#112D4E]/60 dark:text-[#9CA3AF] mb-1.5 block">
+                      <label className="font-body text-xs font-medium text-light-text/60 dark:text-gray-400 mb-1.5 block">
                         Full Name
                       </label>
                       <Input
@@ -299,7 +299,7 @@ export default function Contact() {
                       )}
                     </div>
                     <div>
-                      <label className="font-body text-xs font-medium text-[#112D4E]/60 dark:text-[#9CA3AF] mb-1.5 block">
+                      <label className="font-body text-xs font-medium text-light-text/60 dark:text-gray-400 mb-1.5 block">
                         Email Address
                       </label>
                       <Input
@@ -320,7 +320,7 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="font-body text-xs font-medium text-[#112D4E]/60 dark:text-[#9CA3AF] mb-1.5 block">
+                    <label className="font-body text-xs font-medium text-light-text/60 dark:text-gray-400 mb-1.5 block">
                       Subject
                     </label>
                     <Input
@@ -339,7 +339,7 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="font-body text-xs font-medium text-[#112D4E]/60 dark:text-[#9CA3AF] mb-1.5 block">
+                    <label className="font-body text-xs font-medium text-light-text/60 dark:text-gray-400 mb-1.5 block">
                       Message
                     </label>
                     <textarea
@@ -364,7 +364,7 @@ export default function Contact() {
                     disabled={formState === "loading"}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#3F72AF] py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#3F72AF]/20 transition-all hover:bg-[#2C5A91] disabled:cursor-not-allowed disabled:opacity-70 dark:bg-[#3F8EFC] dark:shadow-[#3F8EFC]/15 dark:hover:bg-[#2D7AE4]"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-light-primary py-3.5 text-sm font-semibold text-white shadow-lg shadow-light-primary/20 transition-all hover:bg-light-primary-hover disabled:cursor-not-allowed disabled:opacity-70 dark:bg-dark-primary dark:text-dark-bg dark:shadow-dark-primary/15 dark:hover:bg-dark-primary-hover"
                   >
                     {formState === "loading" ? (
                       <>

@@ -66,13 +66,13 @@ export function HeroBackground() {
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       {/* Soft gradient blobs */}
       <motion.div
-        className="absolute -left-24 -top-24 h-105 w-105 rounded-full bg-[#3F72AF]/20 blur-[110px] dark:bg-[#3F8EFC]/20"
+        className="absolute -left-24 -top-24 h-105 w-105 rounded-full bg-light-primary/20 blur-[110px] dark:bg-dark-primary/20"
         style={interactionsEnabled ? { x: blob1X, y: blob1Y } : undefined}
         animate={reducedMotion ? undefined : { scale: [1, 1.08, 1] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute -bottom-32 -right-16 h-95 w-95 rounded-full bg-[#3F72AF]/15 blur-[100px] dark:bg-[#3F8EFC]/15"
+        className="absolute -bottom-32 -right-16 h-95 w-95 rounded-full bg-light-primary/15 blur-[100px] dark:bg-dark-primary/15"
         style={interactionsEnabled ? { x: blob2X, y: blob2Y } : undefined}
         animate={reducedMotion ? undefined : { scale: [1, 1.1, 1] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
@@ -83,7 +83,7 @@ export function HeroBackground() {
         particles.map((p) => (
           <motion.span
             key={p.id}
-            className="absolute rounded-full bg-[#3F72AF]/40 dark:bg-[#3F8EFC]/40"
+            className="absolute rounded-full bg-light-primary/40 dark:bg-dark-primary/40"
             style={{
               left: `${p.left}%`,
               top: `${p.top}%`,

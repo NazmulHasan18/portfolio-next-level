@@ -1,17 +1,21 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight, Download, Sparkles } from "lucide-react";
+import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
+import { ArrowRight, Download } from "lucide-react";
 import Image from "next/image";
 import { FaGithub, FaLinkedin, FaFacebook } from "react-icons/fa";
 import { TypeAnimation } from "react-type-animation";
-import { HeroBackground } from "./interactive/HeroBackground";
-import { Reveal } from "./interactive/ScrollReveal";
+import { gsap } from "@/lib/gsap";
 import { MagneticButton } from "./interactive/MagneticButton";
 import { CountUp } from "./interactive/CountUp";
+import { getExperienceYears } from "@/data/experience";
+
+const ServiceMesh = dynamic(() => import("./three/ServiceMesh"), { ssr: false });
+const yearsExperience = getExperienceYears();
 
 const stats = [
-  { value: 2, suffix: "+", label: "Years Experience" },
+  { value: yearsExperience, suffix: "+", label: "Years Experience" },
   { value: 20, suffix: "+", label: "Projects Built" },
   { value: 100, suffix: "%", label: "Client Satisfaction" },
   { value: 10, suffix: "+", label: "Technologies Mastered" },
@@ -30,253 +34,169 @@ const roles = [
   2000,
   "React Developer",
   2000,
-  "Backend Engineer",
+  "Product Engineer",
   2000,
 ];
 
-const container = {
-  inactive: {},
-  active: { transition: { staggerChildren: 0.1, delayChildren: 0.3 } },
-};
-
-const fadeUp = {
-  inactive: { opacity: 0, y: 32 },
-  active: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } },
-};
-
 export default function Hero() {
+  const root = useRef<HTMLElement>(null);
+  const portrait = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia(root);
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap
+        .timeline({ defaults: { ease: "power4.out" } })
+        .from("[data-char]", { yPercent: 115, rotate: 6, duration: 1.1, stagger: 0.04 }, 0.15)
+        .from("[data-rise]", { y: 28, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, 0.5)
+        .from(
+          "[data-portrait]",
+          { autoAlpha: 0, y: 60, rotationY: -28, transformPerspective: 1000, duration: 1.4 },
+          0.35,
+        )
+        .from("[data-chip]", { autoAlpha: 0, scale: 0.7, duration: 0.8, ease: "back.out(1.8)" }, 1.1)
+        .from("[data-stats]", { autoAlpha: 0, y: 40, duration: 0.9 }, 0.9);
+
+      // content drifts at different speeds as the hero leaves the screen
+      const scrollTrigger = { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 };
+      gsap.to("[data-drift='copy']", { yPercent: -14, autoAlpha: 0.25, ease: "none", scrollTrigger });
+      gsap.to("[data-drift='visual']", { yPercent: 10, ease: "none", scrollTrigger });
+    });
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
-      <HeroBackground />
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-x-0 top-0 h-72 bg-linear-to-b from-[#3F72AF]/10 dark:from-[#3F8EFC]/10 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-[#DBE2EF]/50 dark:from-[#121A27]/80 to-transparent" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(63,114,175,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(63,114,175,0.04)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(63,142,252,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(63,142,252,0.04)_1px,transparent_1px)] bg-size-[40px_40px]" />
-      </div>
+    <section ref={root} id="hero" className="relative isolate min-h-screen flex items-center overflow-hidden">
+      <ServiceMesh anchor={portrait} />
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-16 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left content */}
-          <motion.div variants={container} initial="inactive" animate="active">
-            {/* Badge */}
-            <motion.div
-              variants={fadeUp}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#3F72AF]/20 bg-white/70 px-4 py-2 text-sm font-medium text-[#3F72AF] shadow-sm shadow-[#3F72AF]/5 dark:border-[#3F8EFC]/20 dark:bg-[#121A27]/80 dark:text-[#3F8EFC]"
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-12 w-full">
+        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-20 lg:gap-12 items-center">
+          <div data-drift="copy">
+            <p
+              data-rise
+              className="glass-card inline-flex items-center gap-2.5 rounded-full! px-4 py-2 text-sm font-medium text-light-text dark:text-gray-200"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              Available for new projects
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3F72AF] dark:bg-[#3F8EFC] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#3F72AF] dark:bg-[#3F8EFC]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-            </motion.div>
+              Available for new projects
+            </p>
 
-            {/* Greeting */}
-            <motion.p
-              variants={fadeUp}
-              className="mt-6 font-body text-sm sm:text-base text-[#112D4E]/60 dark:text-[#9CA3AF] mb-3 tracking-wide"
-            >
+            <p data-rise className="mt-8 mb-2 text-base text-light-text/70 dark:text-gray-400">
               Hey, I&apos;m
-            </motion.p>
+            </p>
 
-            {/* Name → PRIMARY (H1) */}
-            <Reveal>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] mb-4 bg-linear-to-r to-[#3F72AF] from-[#3F8EFC] bg-clip-text text-transparent">
-                Nazmul Hasan
-              </h1>
-            </Reveal>
-
-            {/* Role → SECONDARY */}
-            <motion.div
-              variants={fadeUp}
-              className="text-xl sm:text-2xl lg:text-3xl font-semibold text-[#3F72AF] dark:text-[#3F8EFC] mb-6"
+            <h1
+              aria-label="Nazmul Hasan"
+              className="font-display text-6xl sm:text-7xl xl:text-8xl leading-[1.02] mb-5"
             >
-              <span className="inline-block min-w-65 sm:min-w-[320px] lg:min-w-95">
-                <TypeAnimation sequence={roles} speed={50} repeat={Infinity} cursor={true} />
-              </span>
-            </motion.div>
+              {["Nazmul", "Hasan"].map((word) => (
+                <span key={word} aria-hidden className="block overflow-hidden pb-2">
+                  {word.split("").map((char, i) => (
+                    <span
+                      key={i}
+                      data-char
+                      className="inline-block bg-linear-to-b from-light-primary to-light-text bg-clip-text text-transparent dark:from-white dark:to-dark-highlight"
+                    >
+                      {char}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </h1>
 
-            {/* Description */}
-            <motion.p
-              variants={fadeUp}
-              className="font-body text-base text-[#112D4E]/60 dark:text-[#9CA3AF] max-w-md mb-8 leading-relaxed"
+            <div
+              data-rise
+              className="text-xl sm:text-2xl font-semibold text-light-primary dark:text-brand-cyan mb-5 min-h-8"
             >
-              Transforming ideas into stunning visuals — UI/UX and brand design that captivates, engages, and
-              delivers results for global clients.
-            </motion.p>
+              <TypeAnimation sequence={roles} speed={50} repeat={Infinity} cursor={true} />
+            </div>
 
-            {/* CTAs */}
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-3 mb-10">
+            <p
+              data-rise
+              className="text-base text-light-text/70 dark:text-dark-muted max-w-md mb-9 leading-relaxed"
+            >
+              I build full-stack SaaS products across frontend workflows, integrations, backend APIs, database
+              performance, and security.
+            </p>
+
+            <div data-rise className="flex flex-wrap gap-3 mb-9">
               <MagneticButton
                 onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
-                whileHover={{ scale: 1.04, boxShadow: "0 8px 30px rgba(63,114,175,0.3)" }}
-                whileTap={{ scale: 0.96 }}
-                className="flex items-center gap-2 rounded-lg bg-[#3F72AF] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#3F72AF]/25 transition-all hover:bg-[#2C5A91] dark:bg-[#3F8EFC] dark:shadow-[#3F8EFC]/20 dark:hover:bg-[#2D7AE4]"
+                className="rounded-full bg-linear-to-r from-light-primary to-light-primary-hover px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-light-primary/30 dark:from-dark-primary dark:to-brand-violet dark:text-dark-bg dark:shadow-dark-primary/25"
               >
                 View My Work
                 <ArrowRight className="w-4 h-4" />
               </MagneticButton>
-              <motion.a
+              <MagneticButton
+                as="a"
                 href="https://drive.google.com/file/d/1GtOFp7Jg7yP4Aee57Nu5ESmY8jxhEY7_/view?usp=drive_link"
-                download
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-card rounded-full! px-7 py-3.5 text-sm font-semibold text-light-text dark:text-gray-200"
               >
-                <MagneticButton className="flex items-center gap-2 rounded-lg border border-[#3F72AF]/20 bg-white/50 px-6 py-3 text-sm font-semibold text-[#112D4E] transition-all hover:border-[#3F72AF] hover:text-[#3F72AF] dark:border-[#3F8EFC]/20 dark:bg-[#121A27]/60 dark:text-[#E5E7EB] dark:hover:border-[#3F8EFC] dark:hover:text-[#3F8EFC]">
-                  <Download className="w-4 h-4" />
-                  Download CV
-                </MagneticButton>
-              </motion.a>
-            </motion.div>
+                <Download className="w-4 h-4" />
+                Download CV
+              </MagneticButton>
+            </div>
 
-            {/* Socials */}
-            <motion.div variants={fadeUp} className="flex items-center gap-3">
-              <span className="text-xs text-[#112D4E]/40 dark:text-[#9CA3AF]/60 font-body uppercase tracking-widest">
-                Follow
-              </span>
-              <div className="h-px w-8 bg-[#112D4E]/20 dark:bg-[#9CA3AF]/30" />
-              <div className="flex gap-2">
-                {socials.map(({ icon: Icon, href, label }) => (
-                  <motion.a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.15, y: -2 }}
-                    whileTap={{ scale: 0.9 }}
-                    className="w-9 h-9 rounded-lg bg-white/60 dark:bg-[#121A27] flex items-center justify-center text-[#112D4E]/60 dark:text-[#9CA3AF] hover:text-[#3F72AF] dark:hover:text-[#3F8EFC] hover:bg-[#3F72AF]/10 dark:hover:bg-[#3F8EFC]/10 transition-all"
-                    aria-label={label}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
+            <div data-rise className="flex gap-2.5">
+              {socials.map(({ icon: Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="glass-card flex h-11 w-11 items-center justify-center rounded-full! text-light-text/70 transition-transform hover:-translate-y-1 hover:text-light-primary dark:text-dark-muted dark:hover:text-white"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          </div>
 
-          {/* Right — Image + stats */}
-          <div className="relative flex flex-col items-center lg:items-end gap-6">
-            {/* Profile image container */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                y: [0, -6, 0, 3, 0],
-                rotate: [0, -1.1, 0, 0.9, 0],
-              }}
-              transition={{
-                opacity: { duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] },
-                y: {
-                  duration: 13,
-                  repeat: Infinity,
-                  ease: [0.42, 0, 0.58, 1],
-                  times: [0, 0.3, 0.55, 0.8, 1],
-                },
-                rotate: {
-                  duration: 13,
-                  repeat: Infinity,
-                  ease: [0.42, 0, 0.58, 1],
-                  times: [0, 0.3, 0.55, 0.8, 1],
-                },
-              }}
-              className="relative"
-              style={{ willChange: "transform" }}
-            >
-              {/* Floating ring */}
-              <motion.div
-                animate={{ rotate: 360, y: [0, -2.5, 0, 1.2, 0] }}
-                transition={{
-                  rotate: { duration: 28, repeat: Infinity, ease: "linear" },
-                  y: { duration: 17, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
-                }}
-                className="absolute -inset-4 rounded-full border border-dashed border-[#3F72AF]/30 dark:border-[#3F8EFC]/20"
-              />
-              <motion.div
-                animate={{ rotate: -360, y: [0, -1.8, 0, 0.9, 0] }}
-                transition={{
-                  rotate: { duration: 34, repeat: Infinity, ease: "linear" },
-                  y: { duration: 19, repeat: Infinity, ease: "easeInOut", delay: 1.2 },
-                }}
-                className="absolute -inset-8 rounded-full border border-[#DBE2EF] dark:border-[#1F2937]/60"
-              />
-              {/* Avatar */}
-              <div className="relative w-68 h-68 sm:w-80 sm:h-80 rounded-full overflow-hidden border-4 border-[#DBE2EF] dark:border-[#1F2937] shadow-2xl shadow-[#3F72AF]/20 dark:shadow-[#3F8EFC]/10">
-                <div className="absolute inset-0 bg-linear-to-br from-[#3F72AF]/20 to-[#DBE2EF] dark:from-[#3F8EFC]/10 dark:to-[#1F2937]" />
-                {/* Placeholder initials */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Image
-                    src={"/personal-img.png"}
-                    alt="Nazmul"
-                    width={650}
-                    height={650}
-                    className="font-display rounded-full text-6xl text-[#3F72AF]/40 dark:text-[#3F8EFC]/30"
-                  ></Image>
+          <div data-drift="visual" className="flex justify-center">
+            <div ref={portrait} className="relative w-[min(78vw,410px)]">
+              <div data-portrait>
+                <div data-tilt="9" className="glass-card rounded-4xl! p-3">
+                  <div className="relative aspect-[1.05/1] overflow-hidden rounded-[1.4rem]">
+                    <Image
+                      src="/hero-developers.png"
+                      alt="Nazmul Hasan"
+                      fill
+                      priority
+                      sizes="(max-width: 640px) 78vw, 410px"
+                      className="object-cover object-center"
+                    />
+                    <div className="portrait-sheen" />
+                  </div>
                 </div>
               </div>
-
-              {/* Floating badge */}
-              <motion.div
-                animate={{ y: [-4, 4, -4] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-3 -left-6 rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 shadow-xl shadow-black/10 dark:border-[#374151] dark:bg-[#121A27] dark:shadow-black/40"
+              <div
+                data-chip
+                className="glass-card absolute! -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-5 py-3 text-center"
               >
-                <p className="font-body text-xs font-semibold text-[#112D4E] dark:text-[#E5E7EB]">
-                  Full Stack Developer
+                <p className="text-sm font-semibold text-light-text dark:text-white">Full Stack Engineer</p>
+                <p className="text-xs text-light-text/70 dark:text-dark-muted">
+                  {yearsExperience}+ years of experience
                 </p>
-                <p className="font-body text-[10px] text-[#112D4E]/50 dark:text-[#9CA3AF]">
-                  <CountUp value={2} suffix="+" /> yrs experience
-                </p>
-              </motion.div>
-            </motion.div>
-
-            {/* Stats grid */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.6 }}
-              className="grid grid-cols-2 gap-3 w-full max-w-xs"
-            >
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.8 + i * 0.1 }}
-                  whileHover={{ scale: 1.04, y: -2 }}
-                  className="rounded-lg border border-white/60 bg-white/65 p-4 shadow-sm dark:border-[#374151]/50 dark:bg-[#121A27]/80"
-                >
-                  <p className="font-display text-2xl text-[#3F72AF] dark:text-[#3F8EFC] font-bold">
-                    <CountUp value={stat.value} suffix={stat.suffix} />
-                  </p>
-                  <p className="font-body text-xs text-[#112D4E]/60 dark:text-[#9CA3AF] mt-0.5">
-                    {stat.label}
-                  </p>
-                </motion.div>
-              ))}
-            </motion.div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="flex flex-col items-center gap-2 mt-16"
-        >
-          <p className="font-body text-xs text-[#112D4E]/40 dark:text-[#9CA3AF]/50 uppercase tracking-widest">
-            Scroll to explore
-          </p>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-5 h-8 rounded-full border-2 border-[#112D4E]/20 dark:border-[#9CA3AF]/30 flex justify-center pt-1.5"
-          >
-            <div className="w-1 h-2 rounded-full bg-[#3F72AF] dark:bg-[#3F8EFC]" />
-          </motion.div>
-        </motion.div>
+        <dl data-stats className="glass-card mt-20 grid grid-cols-2 gap-y-6 px-4 py-6 sm:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse items-center text-center">
+              <dt className="mt-1 text-sm text-light-text/70 dark:text-dark-muted">{stat.label}</dt>
+              <dd className="font-display text-4xl text-light-text dark:text-white">
+                <CountUp value={stat.value} suffix={stat.suffix} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

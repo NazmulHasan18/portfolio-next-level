@@ -22,9 +22,9 @@ interface Pulse {
   reverse: boolean;
 }
 
-// Matches the site's existing accent tokens (#3F72AF light / #3F8EFC dark)
-const LIGHT_LINE = "63, 114, 175";
-const DARK_LINE = "63, 142, 252";
+// Matches the warm neutral accent used by the light and dark themes.
+const LIGHT_LINE = "139, 115, 85";
+const DARK_LINE = "216, 199, 168";
 
 export default function AboutBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);

@@ -126,7 +126,7 @@ export function CustomCursor() {
         {isBadge && (
           <motion.div
             aria-hidden
-            className="pointer-events-none fixed left-0 top-0 z-9999 flex items-center justify-center whitespace-nowrap rounded-full bg-(--cursor-badge-bg,#3F72AF) px-4 py-2 text-xs font-medium text-white shadow-lg dark:bg-(--cursor-badge-bg-dark,#3F8EFC)"
+            className="pointer-events-none fixed left-0 top-0 z-9999 flex items-center justify-center whitespace-nowrap rounded-full bg-(--cursor-badge-bg,#1769D2) px-4 py-2 text-xs font-medium text-white shadow-lg dark:bg-(--cursor-badge-bg-dark,#168BFF)"
             style={{
               x: ringX,
               y: ringY,
@@ -149,7 +149,7 @@ export function CustomCursor() {
           <motion.div
             key={r.id}
             aria-hidden
-            className="pointer-events-none fixed left-0 top-0 z-9998 rounded-full border border-(--cursor-badge-bg,#3F72AF) dark:border-(--cursor-badge-bg-dark,#3F8EFC)"
+            className="pointer-events-none fixed left-0 top-0 z-9998 rounded-full border border-(--cursor-badge-bg,#1769D2) dark:border-(--cursor-badge-bg-dark,#168BFF)"
             style={{
               left: r.x,
               top: r.y,

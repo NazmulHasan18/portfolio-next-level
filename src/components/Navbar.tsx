@@ -70,11 +70,13 @@ export default function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled ? "py-3 glass shadow-lg shadow-black/5 dark:shadow-black/20" : "py-5 bg-transparent"
-        }`}
+        className="fixed top-3 left-3 right-3 z-50"
       >
-        <nav className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        <nav
+          className={`mx-auto flex max-w-6xl items-center justify-between rounded-full! px-4 transition-all duration-500 sm:px-6 ${
+            scrolled ? "glass-card py-1.5" : "border border-transparent py-3"
+          }`}
+        >
           {/* Logo */}
           <motion.a
             {...cursorHover("link")}
@@ -82,7 +84,14 @@ export default function Navbar() {
             className="flex items-center gap-2 group"
             whileHover={{ scale: 1.03 }}
           >
-            <Image src={"/logoNH.png"} alt="NH" width={70} height={70} />
+            <Image
+              src="/golden-ns-logo.png"
+              alt="Nazmul Hasan NS monogram"
+              width={150}
+              height={100}
+              priority
+              className="h-14 w-21 object-contain sm:h-16 sm:w-24"
+            />
           </motion.a>
 
           {/* Desktop links */}
@@ -106,10 +115,10 @@ export default function Navbar() {
                       className="
                         absolute inset-0 rounded-lg
                         bg-linear-to-b
-                          from-[#3F72AF]/30 to-[#3F72AF]/10
-                          dark:from-[#3F8EFC]/30 dark:to-[#3F8EFC]/10
+                          from-light-primary/30 to-light-primary/10
+                          dark:from-dark-primary/30 dark:to-dark-primary/10
                         ring-1 ring-inset
-                          ring-[#3F72AF]/40 dark:ring-[#3F8EFC]/40
+                          ring-light-primary/40 dark:ring-dark-primary/40
                         shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]
                         dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15)]
                         backdrop-blur-sm
@@ -122,8 +131,8 @@ export default function Navbar() {
                   <span
                     className={`relative z-10 transition-colors duration-200 ${
                       isActive
-                        ? "text-[#3F72AF] dark:text-[#3F8EFC] font-semibold"
-                        : "text-[#112D4E]/70 dark:text-[#9CA3AF] hover:text-[#3F72AF] dark:hover:text-[#3F8EFC]"
+                        ? "text-light-primary dark:text-dark-primary font-semibold"
+                        : "text-light-text/70 dark:text-gray-400 hover:text-light-primary dark:hover:text-dark-primary"
                     }`}
                   >
                     {link.label}
@@ -131,7 +140,7 @@ export default function Navbar() {
 
                   {/* Hover underline (only when not active) */}
                   {!isActive && (
-                    <span className="absolute bottom-1 left-4 right-4 h-px bg-[#3F72AF] dark:bg-[#3F8EFC] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                    <span className="absolute bottom-1 left-4 right-4 h-px bg-light-primary dark:bg-dark-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
                   )}
                 </motion.button>
               );
@@ -145,7 +154,7 @@ export default function Navbar() {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="rounded-lg bg-white/70 p-2 text-[#112D4E] transition-all hover:bg-[#3F72AF]/10 dark:bg-[#121A27] dark:text-[#E5E7EB] dark:hover:bg-[#3F8EFC]/10"
+                className="rounded-lg bg-white/70 p-2 text-light-text transition-all hover:bg-light-primary/10 dark:bg-dark-surface dark:text-gray-200 dark:hover:bg-dark-primary/10"
                 aria-label="Toggle theme"
               >
                 <AnimatePresence mode="wait">
@@ -157,7 +166,7 @@ export default function Navbar() {
                       exit={{ rotate: 90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Sun className="w-4 h-4 text-[#3F8EFC]" />
+                      <Sun className="w-4 h-4 text-dark-primary" />
                     </motion.div>
                   ) : (
                     <motion.div
@@ -167,7 +176,7 @@ export default function Navbar() {
                       exit={{ rotate: -90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Moon className="w-4 h-4 text-[#3F72AF]" />
+                      <Moon className="w-4 h-4 text-light-primary" />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -178,7 +187,7 @@ export default function Navbar() {
               onClick={() => handleNavClick("#contact")}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              className="hidden rounded-lg bg-[#3F72AF] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-[#3F72AF]/20 transition-all hover:bg-[#2C5A91] dark:bg-[#3F8EFC] dark:shadow-[#3F8EFC]/20 dark:hover:bg-[#2D7AE4] sm:flex"
+              className="hidden rounded-lg bg-light-primary px-4 py-2 text-sm font-semibold text-white shadow-md shadow-light-primary/20 transition-all hover:bg-light-primary-hover dark:bg-dark-primary dark:text-dark-bg dark:shadow-dark-primary/20 dark:hover:bg-dark-primary-hover sm:flex"
             >
               Hire Me
             </motion.button>
@@ -186,7 +195,7 @@ export default function Navbar() {
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="rounded-lg bg-white/70 p-2 text-[#112D4E] dark:bg-[#121A27] dark:text-[#E5E7EB] md:hidden"
+              className="rounded-lg bg-white/70 p-2 text-light-text dark:bg-dark-surface dark:text-gray-200 md:hidden"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -203,7 +212,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="fixed top-16 left-4 right-4 z-40 rounded-lg glass shadow-2xl shadow-black/10 dark:shadow-black/40 p-4 md:hidden"
+            className="fixed top-22 left-4 right-4 z-40 glass-card shadow-2xl shadow-black/10 dark:shadow-black/40 p-4 md:hidden"
           >
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => {
@@ -214,8 +223,8 @@ export default function Navbar() {
                     onClick={() => handleNavClick(link.href)}
                     className={`relative px-4 py-3 text-left text-sm font-medium rounded-xl transition-all overflow-hidden ${
                       isActive
-                        ? "text-[#3F72AF] dark:text-[#3F8EFC] font-semibold"
-                        : "text-[#112D4E] dark:text-[#E5E7EB] hover:text-[#3F72AF] dark:hover:text-[#3F8EFC] hover:bg-[#3F72AF]/5 dark:hover:bg-[#3F8EFC]/10"
+                        ? "text-light-primary dark:text-dark-primary font-semibold"
+                        : "text-light-text dark:text-gray-200 hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-primary/5 dark:hover:bg-dark-primary/10"
                     }`}
                   >
                     {/* Mobile glossy pill */}
@@ -223,9 +232,9 @@ export default function Navbar() {
                       <span
                         className="
                         absolute inset-0 rounded-lg
-                        bg-linear-to-b from-[#3F72AF]/25 to-[#3F72AF]/10
-                        dark:from-[#3F8EFC]/25 dark:to-[#3F8EFC]/10
-                        ring-1 ring-inset ring-[#3F72AF]/30 dark:ring-[#3F8EFC]/30
+                        bg-linear-to-b from-light-primary/25 to-light-primary/10
+                        dark:from-dark-primary/25 dark:to-dark-primary/10
+                        ring-1 ring-inset ring-light-primary/30 dark:ring-dark-primary/30
                         shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3)]
                       "
                       />
@@ -236,7 +245,7 @@ export default function Navbar() {
               })}
               <button
                 onClick={() => handleNavClick("#contact")}
-                className="mt-2 rounded-lg bg-[#3F72AF] px-4 py-3 text-sm font-semibold text-white dark:bg-[#3F8EFC]"
+                className="mt-2 rounded-lg bg-light-primary px-4 py-3 text-sm font-semibold text-white dark:bg-dark-primary dark:text-dark-bg"
               >
                 Hire Me
               </button>

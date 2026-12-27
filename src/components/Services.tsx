@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
 import { Code2, Server, Globe, Database, Zap, Network } from "lucide-react";
-import { useState, useRef } from "react";
+import { useRef, useEffect } from "react";
+import { gsap } from "@/lib/gsap";
 
 const services = [
   {
@@ -42,114 +42,80 @@ const services = [
   },
 ];
 
-function ServiceCard({ service, i }: { service: (typeof services)[0]; i: number }) {
-  const [visible, setVisible] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const handleMouseEnter = () => {
-    timerRef.current = setTimeout(() => setVisible(true), 500);
-  };
-
-  const handleMouseLeave = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setVisible(false);
-  };
-
+function ServiceCell({ service, index }: { service: (typeof services)[0]; index: number }) {
   return (
-    <motion.div
-      key={service.title}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -6 }}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className="relative text-center group cursor-default"
+    <article
+      data-service
+      className={`group border-b border-light-primary/15 py-6 dark:border-white/10 sm:py-8 ${
+        index % 2 === 0 ? "md:border-r md:pr-8" : "md:pl-8"
+      } ${index >= services.length - 2 ? "md:border-b-0" : ""} ${
+        index === services.length - 1 ? "border-b-0" : ""
+      }`}
     >
-      {/* Icon */}
-      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-[#3F72AF]/30 bg-[#3F72AF]/20 transition-all duration-300 group-hover:bg-[#3F72AF]/40 group-hover:shadow-lg group-hover:shadow-[#3F72AF]/20">
-        <service.icon className="w-5 h-5 text-[#3F72AF]" />
-      </div>
-
-      {/* Title */}
-      <p className="font-body text-xs font-semibold text-white/70 group-hover:text-white transition-colors leading-tight">
-        {service.title}
-      </p>
-
-      {/* Premium Tooltip */}
-      <AnimatePresence>
-        {visible && (
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.96, filter: "blur(4px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: 4, scale: 0.98, filter: "blur(2px)" }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-4 w-52 z-50"
-          >
-            {/* Glass card */}
-            <div
-              className="
-        relative px-3.5 py-2.5 rounded-lg shadow-2xl
-        bg-light-surface/90 border border-light-primary/20 shadow-light-text/10
-        dark:bg-dark-surface/90 dark:border-white/10 dark:shadow-black/40
-        backdrop-blur-xl
-      "
-            >
-              {/* Inner highlight */}
-              <div
-                className="
-          absolute inset-0 rounded-lg pointer-events-none
-          bg-linear-to-b from-white/40 to-transparent
-          dark:from-white/5 dark:to-transparent
-        "
-              />
-
-              {/* Top accent line */}
-              <div
-                className="
-          absolute top-0 left-4 right-4 h-px rounded-full
-          bg-linear-to-r from-transparent via-light-primary/50 to-transparent
-          dark:via-dark-primary/40
-        "
-              />
-
-              <p
-                className="
-          relative text-[11px] leading-relaxed font-light tracking-wide
-          text-light-text/80
-          dark:text-dark-text/80
-        "
-              >
-                {service.description}
-              </p>
-            </div>
-
-            {/* Arrow */}
-            <div
-              className="
-        absolute left-1/2 -translate-x-1/2 -bottom-1.25
-        w-2.5 h-2.5 rotate-45 backdrop-blur-xl
-        bg-light-surface/90 border-r border-b border-light-primary/20
-        dark:bg-dark-surface/90 dark:border-white/10
-      "
+      <div className="grid grid-cols-[3.25rem_1fr] gap-4 sm:grid-cols-[4.5rem_1fr] sm:gap-5">
+        <span
+          aria-hidden="true"
+          className="pt-0.5 font-display text-3xl italic leading-none text-light-primary/55 dark:text-dark-primary/45 sm:text-4xl"
+        >
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div>
+          <div className="mb-3 flex items-center gap-3">
+            <service.icon
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 text-light-primary dark:text-brand-cyan"
+              strokeWidth={1.6}
             />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
+            <h3 className="font-display text-xl leading-tight text-light-text dark:text-dark-text sm:text-2xl">
+              {service.title}
+            </h3>
+          </div>
+          <p className="max-w-xl font-body text-sm leading-relaxed text-light-text/65 dark:text-dark-muted sm:text-[15px]">
+            {service.description}
+          </p>
+        </div>
+      </div>
+    </article>
   );
 }
 
 export default function Services() {
-  return (
-    <section className="relative overflow-visible bg-[#112D4E] py-16 dark:bg-[#0B1220]">
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(63,114,175,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(63,114,175,0.08)_1px,transparent_1px)] bg-size-[40px_40px]" />
+  const root = useRef<HTMLElement>(null);
 
+  useEffect(() => {
+    const mm = gsap.matchMedia(root);
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Bring the service entries into view as the section enters the viewport.
+      gsap.from("[data-service]", {
+        y: 32,
+        autoAlpha: 0,
+        stagger: 0.08,
+        ease: "power2.out",
+        scrollTrigger: { trigger: root.current, start: "top 95%", end: "top 55%", scrub: 0.6 },
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
+  return (
+    <section ref={root} aria-labelledby="services-title" className="relative py-20 sm:py-24">
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-          {services.map((service, i) => (
-            <ServiceCard key={service.title} service={service} i={i} />
+        <div className="mb-8 flex items-center gap-3 sm:mb-10">
+          <span className="h-px w-10 bg-light-primary dark:bg-dark-primary" />
+          <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-light-primary/70 dark:text-dark-muted">
+            Services / 06
+          </p>
+        </div>
+        <h2
+          id="services-title"
+          className="mb-8 font-display text-4xl text-light-text dark:text-dark-text sm:mb-12 sm:text-5xl"
+        >
+          What I build
+        </h2>
+
+        <div className="grid md:grid-cols-2">
+          {services.map((service, index) => (
+            <ServiceCell key={service.title} service={service} index={index} />
           ))}
         </div>
       </div>

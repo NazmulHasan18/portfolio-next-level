@@ -1,290 +1,195 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import {
-  Code2,
-  Server,
-  Database,
-  Globe,
-  Cpu,
-  ShieldCheck,
-  GitBranch,
-  Layers,
-  Wrench,
-  Cloud,
-  Rocket,
-} from "lucide-react";
-import { CountUp } from "./interactive/CountUp";
-import AboutBackground from "./interactive/AboutBackground";
+import dynamic from "next/dynamic";
+import { useEffect, useRef } from "react";
+import { ArrowUpRight, BriefcaseBusiness } from "lucide-react";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { formatExperiencePeriod, getExperienceYears, workExperience } from "@/data/experience";
 
-const skills = [
-  // 🔵 Frontend Core
-  { name: "Next.js", icon: Globe, level: 90, color: "#3F72AF" },
-  { name: "React.js", icon: Code2, level: 88, color: "#61DAFB" },
-  { name: "TypeScript", icon: Code2, level: 85, color: "#3178C6" },
-  { name: "Tailwind CSS", icon: Layers, level: 87, color: "#38BDF8" },
+const AboutScene = dynamic(() => import("./three/AboutScene"), { ssr: false });
 
-  // 🟢 Backend Core
-  { name: "Node.js", icon: Server, level: 85, color: "#22C55E" },
-  { name: "Express.js", icon: Server, level: 83, color: "#6B7280" },
-  { name: "REST API", icon: Cpu, level: 87, color: "#F59E0B" },
-
-  // 🟣 Database
-  { name: "MongoDB", icon: Database, level: 82, color: "#10B981" },
-
-  // 🔐 Auth & Security
-  { name: "JWT & Auth", icon: ShieldCheck, level: 80, color: "#EF4444" },
-
-  // 🛠️ Dev Tools (VERY IMPORTANT for 2+ yrs look)
-  { name: "Git & GitHub", icon: GitBranch, level: 88, color: "#F97316" },
-  { name: "API Integration", icon: Wrench, level: 86, color: "#8B5CF6" },
-
-  // ☁️ Bonus (makes you stand out)
-  { name: "Deployment (Vercel)", icon: Cloud, level: 80, color: "#000000" },
-];
-
-const tools = [
-  // 🟦 Frontend
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Tailwind CSS",
-  "Redux",
-  "Zustand",
-  "TanStack Query",
-  "Firebase",
-  "OAuth",
-
-  // 🟩 Backend
-  "Node.js",
-  "Express.js",
-  "REST API",
-  "Socket.io",
-  "RabbitMQ",
-
-  // 🟪 Database
-  "NoSQL",
-  "MongoDB",
-  "SQL",
-  "Prisma",
-
-  // 🟧 Dev Tools
-  "Git",
-  "GitHub",
-  "Postman",
-  "Thunder Client",
-  "VS Code",
-
-  // 🟨 Debugging
-  "Chrome DevTools",
-  "React DevTools",
-
-  // 🟥 Deployment
-  "EasyPanel",
-  "Vercel",
-  "Netlify",
-  "Docker",
-  "AWS",
-];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-};
-
-const roles = [
+const skillGroups = [
   {
-    role: "Full Stack Developer",
-    icon: Rocket,
-    note: "Promoted from Backend Developer",
+    number: "01",
+    title: "Product engineering",
+    skills: ["React", "Next.js", "TypeScript", "Node.js", "REST APIs", "MongoDB", "PostgreSQL"],
   },
   {
-    role: "Backend Developer",
-    icon: Server,
-    note: "Worked on APIs & system architecture",
+    number: "02",
+    title: "DevOps and cloud",
+    skills: ["AWS", "Docker", "CI/CD", "GitHub", "Vercel", "EasyPanel"],
   },
   {
-    role: "Frontend Developer",
-    icon: Code2,
-    note: "Focused on UI & user experience",
+    number: "03",
+    title: "AI engineering",
+    skills: ["RAG", "LLM integration", "LangChain", "AI workflows"],
+  },
+  {
+    number: "04",
+    title: "Agentic engineering",
+    skills: ["LangGraph", "Tool calling", "Workflow orchestration", "RabbitMQ", "Redis"],
   },
 ];
 
-function SkillBar({ skill, index }: { skill: (typeof skills)[0]; index: number }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      custom={index}
-      variants={fadeUp}
-      initial="hidden"
-      animate={inView ? "show" : "hidden"}
-      className="group"
-    >
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2">
-          <div
-            className="w-7 h-7 rounded-lg flex items-center justify-center"
-            style={{ background: `${skill.color}18` }}
-          >
-            <skill.icon className="w-3.5 h-3.5" style={{ color: skill.color }} />
-          </div>
-          <span className="font-body text-sm font-medium text-[#112D4E] dark:text-[#E5E7EB]">
-            {skill.name}
-          </span>
-        </div>
-        <span className="font-mono text-xs text-[#112D4E]/50 dark:text-[#9CA3AF]">
-          <CountUp value={skill.level} suffix="%" delay={index * 0.8}></CountUp>
-        </span>
-      </div>
-      <div className="h-1.5 rounded-full bg-[#DBE2EF] dark:bg-[#374151] overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          animate={inView ? { width: `${skill.level}%` } : { width: 0 }}
-          transition={{ duration: 1, delay: index * 0.1 + 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="h-full rounded-full"
-          style={{ background: `linear-gradient(90deg, ${skill.color}99, ${skill.color})` }}
-        />
-      </div>
-    </motion.div>
-  );
-}
+const yearsExperience = getExperienceYears();
+const currentRole = workExperience[0];
 
 export default function About() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const context = gsap.context(() => {
+        gsap.fromTo(
+          "[data-about-intro]",
+          { autoAlpha: 0, y: 26 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.85,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: { trigger: section, start: "top 76%", once: true },
+          },
+        );
+
+        gsap.fromTo(
+          "[data-about-skill]",
+          { autoAlpha: 0, y: 18 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: { trigger: "[data-about-skills]", start: "top 82%", once: true },
+          },
+        );
+      }, section);
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+      return () => context.revert();
+    });
+
+    return () => media.revert();
+  }, []);
 
   return (
-    <section id="about" className="py-24 relative overflow-hidden">
-      <AboutBackground></AboutBackground>
-      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[#3F72AF]/25 to-transparent dark:via-[#3F8EFC]/25" />
+    <section
+      id="about"
+      ref={sectionRef}
+      aria-labelledby="about-title"
+      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32"
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-light-primary/20 to-transparent dark:via-dark-primary/25" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6" ref={ref}>
-        {/* Section label */}
-        <motion.div
-          custom={0}
-          variants={fadeUp}
-          initial="hidden"
-          animate={inView ? "show" : "hidden"}
-          className="flex items-center gap-3 mb-4"
-        >
-          <div className="h-px w-10 bg-[#3F72AF] dark:bg-[#3F8EFC]" />
-          <span className="font-body text-xs font-semibold uppercase tracking-widest text-[#3F72AF] dark:text-[#3F8EFC]">
-            About Me
-          </span>
-        </motion.div>
-
-        <motion.h2
-          custom={1}
-          variants={fadeUp}
-          initial="hidden"
-          animate={inView ? "show" : "hidden"}
-          className="font-display text-4xl sm:text-5xl text-[#112D4E] dark:text-[#E5E7EB] mb-16"
-        >
-          Building <span className="italic text-[#3F72AF] dark:text-[#3F8EFC]">scalable apps</span>
-          <br />
-          for modern web
-        </motion.h2>
-
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Bio */}
-          <div>
-            <motion.div
-              custom={2}
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? "show" : "hidden"}
-              className="mb-6 rounded-lg border border-white/60 bg-white/55 p-6 shadow-sm shadow-[#3F72AF]/5 dark:border-[#374151]/50 dark:bg-[#121A27]/80"
-            >
-              <p className="font-body text-[#112D4E]/80 dark:text-[#9CA3AF] leading-relaxed mb-4">
-                Full Stack Developer with 2+ years of experience building scalable web applications using
-                modern technologies.
-              </p>
-
-              <p className="font-body text-[#112D4E]/80 dark:text-[#9CA3AF] leading-relaxed">
-                I specialize in Next.js, React, Node.js, and MongoDB - focusing on clean architecture,
-                performance, and seamless user experiences. I enjoy turning complex problems into simple,
-                efficient solutions.
-              </p>
-            </motion.div>
-
-            {/* Latest roles */}
-            <motion.div custom={3} variants={fadeUp} initial="hidden" animate={inView ? "show" : "hidden"}>
-              <p className="font-body text-xs font-semibold uppercase tracking-widest text-[#112D4E]/40 dark:text-[#9CA3AF]/60 mb-3">
-                Latest Roles
-              </p>
-              <div className="space-y-2">
-                {roles.map((item, i) => (
-                  <motion.div
-                    key={item.role}
-                    custom={4 + i}
-                    variants={fadeUp}
-                    initial="hidden"
-                    animate={inView ? "show" : "hidden"}
-                    whileHover={{ x: 6 }}
-                    className="flex items-center gap-3 rounded-lg border border-[#DBE2EF] bg-white/60 p-3 transition-all hover:border-[#3F72AF]/30 dark:border-[#374151]/50 dark:bg-[#121A27]/65 dark:hover:border-[#3F8EFC]/30"
-                  >
-                    <item.icon className="h-6 w-6 text-[#3F72AF] dark:text-[#3F8EFC]" />
-                    <div>
-                      <p className="font-body text-sm font-semibold text-[#112D4E] dark:text-[#E5E7EB]">
-                        {item.role}
-                      </p>
-
-                      {/* 🔥 Extra context */}
-                      <p className="font-body text-[11px] text-[#3F72AF] dark:text-[#3F8EFC] mt-1">
-                        {item.note}
-                      </p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Tools */}
-            <motion.div
-              custom={6}
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? "show" : "hidden"}
-              className="mt-6"
-            >
-              <p className="font-body text-xs font-semibold uppercase tracking-widest text-[#112D4E]/40 dark:text-[#9CA3AF]/60 mb-3">
-                Main Apps
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {tools.map((tool) => (
-                  <motion.span
-                    key={tool}
-                    whileHover={{ scale: 1.06, y: -1 }}
-                    className="cursor-default rounded-lg border border-white/60 bg-white/60 px-3 py-1.5 text-xs font-medium text-[#112D4E] dark:border-[#374151]/50 dark:bg-[#121A27]/70 dark:text-[#E5E7EB]"
-                  >
-                    {tool}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <header className="mb-10 sm:mb-14">
+          <div data-about-intro className="mb-5 flex items-center gap-3">
+            <span className="h-px w-10 bg-light-primary dark:bg-dark-primary" />
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-light-primary dark:text-dark-primary">
+              About / Profile
+            </span>
           </div>
 
-          {/* Skills */}
-          <div className="space-y-5">
-            <motion.p
-              custom={2}
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? "show" : "hidden"}
-              className="font-body text-xs font-semibold uppercase tracking-widest text-[#112D4E]/40 dark:text-[#9CA3AF]/60 mb-6"
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-12">
+            <h2
+              data-about-intro
+              id="about-title"
+              className="max-w-3xl font-display text-4xl leading-[1.04] text-light-text dark:text-gray-100 sm:text-6xl lg:text-7xl"
             >
-              Skill Proficiency
-            </motion.p>
-            {skills.map((skill, i) => (
-              <SkillBar key={skill.name} skill={skill} index={i} />
+              Software, built <span className="italic text-light-primary/55 dark:text-dark-primary/60">end to end.</span>
+            </h2>
+            <p data-about-intro className="max-w-lg pb-1 text-sm leading-7 text-light-text/65 dark:text-dark-muted sm:text-base">
+              I&apos;m a full stack engineer with {yearsExperience}+ years of experience. I build SaaS features across
+              product interfaces, backend services, cloud deployment, and AI workflows.
+            </p>
+          </div>
+        </header>
+
+        <div className="grid overflow-hidden rounded-2xl border border-light-primary/15 bg-white/45 dark:border-white/10 dark:bg-white/[0.025] lg:grid-cols-[1fr_0.82fr]">
+          <div className="relative flex min-h-[19rem] flex-col justify-between overflow-hidden p-6 sm:min-h-[23rem] sm:p-9 lg:p-10">
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-light-primary/[0.045] via-transparent to-transparent dark:from-dark-primary/[0.07]" />
+            <div data-about-intro className="relative z-10 max-w-lg">
+              <p className="text-base leading-8 text-light-text/75 dark:text-gray-300 sm:text-lg">
+                I work across the product lifecycle. I build interfaces, APIs, data flows, and internal tools, then
+                help ship and maintain them.
+              </p>
+              <p className="mt-4 text-sm leading-7 text-light-text/60 dark:text-dark-muted">
+                My current work includes AI-assisted candidate sourcing, outreach automation, interview scheduling,
+                and ATS integrations.
+              </p>
+            </div>
+
+            <div data-about-intro className="relative z-10 mt-8 flex flex-wrap items-end justify-between gap-6 border-t border-light-primary/15 pt-5 dark:border-white/10">
+              <div className="flex items-center gap-3">
+                <BriefcaseBusiness className="size-4 text-light-primary dark:text-dark-primary" strokeWidth={1.7} />
+                <div>
+                  <p className="font-display text-lg text-light-text dark:text-gray-100">{currentRole.role}</p>
+                  <p className="mt-0.5 text-xs text-light-text/55 dark:text-dark-muted">
+                    {currentRole.company} · {formatExperiencePeriod(currentRole)}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-baseline gap-2 border-l border-light-primary/20 pl-4 dark:border-white/10">
+                <span className="font-display text-3xl text-light-text dark:text-gray-100">{yearsExperience}+</span>
+                <span className="max-w-16 text-[10px] uppercase leading-4 tracking-wider text-light-text/50 dark:text-dark-muted">
+                  years in software
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative min-h-[19rem] border-t border-light-primary/15 bg-[#171512] dark:border-white/10 sm:min-h-[23rem] lg:border-l lg:border-t-0">
+            <AboutScene />
+            <div className="pointer-events-none absolute inset-0 bg-radial-[at_50%_50%] from-transparent via-transparent to-[#171512]/50" />
+            <div className="pointer-events-none absolute left-5 top-5 z-10 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#e8dfd2]/65 sm:left-7 sm:top-7">
+              <span className="size-1.5 rounded-full bg-[#d8c7a8] shadow-[0_0_12px_#d8c7a8]" />
+              Systems in motion
+            </div>
+            <div className="pointer-events-none absolute bottom-5 left-5 z-10 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#e8dfd2]/50 sm:bottom-7 sm:left-7">
+              Product <span className="text-[#d8c7a8]/70">/</span> Platform <span className="text-[#d8c7a8]/70">/</span> AI
+            </div>
+          </div>
+        </div>
+
+        <div data-about-skills className="mt-12 sm:mt-16">
+          <div className="mb-5 flex items-end justify-between border-b border-light-primary/15 pb-3 dark:border-white/10">
+            <div>
+              <p className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-light-text/45 dark:text-dark-muted">
+                Skills and tools
+              </p>
+              <h3 className="font-display text-2xl text-light-text dark:text-gray-100 sm:text-3xl">What I use to ship</h3>
+            </div>
+            <ArrowUpRight aria-hidden="true" className="mb-1 size-4 text-light-primary/50 dark:text-dark-primary/60" />
+          </div>
+
+          <div className="grid md:grid-cols-2 xl:grid-cols-4">
+            {skillGroups.map((group) => (
+              <article
+                data-about-skill
+                key={group.number}
+                className="border-b border-light-primary/15 py-5 first:md:pr-7 md:border-r md:px-7 md:even:border-r-0 xl:border-b-0 xl:px-5 xl:first:pl-0 xl:even:border-r xl:last:border-r-0 xl:last:pr-0 dark:border-white/10"
+              >
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="font-display text-xl italic text-light-primary/45 dark:text-dark-primary/45">{group.number}</span>
+                  <h4 className="font-display text-lg text-light-text dark:text-gray-100">{group.title}</h4>
+                </div>
+                <ul className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="rounded-full border border-light-primary/15 px-2.5 py-1 font-mono text-[10px] text-light-text/65 dark:border-white/10 dark:text-gray-300"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
           </div>
         </div>

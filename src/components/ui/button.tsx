@@ -9,17 +9,17 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#3F72AF] text-white shadow hover:bg-[#2C5A91] dark:bg-[#3F8EFC] dark:hover:bg-[#2D7AE4] shadow-[#3F72AF]/20 dark:shadow-[#3F8EFC]/15",
+          "bg-light-primary text-white shadow hover:bg-light-primary-hover dark:bg-dark-primary dark:text-dark-bg dark:hover:bg-dark-primary-hover shadow-light-primary/20 dark:shadow-dark-primary/15",
         destructive:
           "bg-red-500 text-white shadow-sm hover:bg-red-600",
         outline:
-          "border-2 border-[#DBE2EF] dark:border-[#374151] bg-transparent text-[#112D4E] dark:text-[#E5E7EB] hover:border-[#3F72AF] dark:hover:border-[#3F8EFC] hover:text-[#3F72AF] dark:hover:text-[#3F8EFC]",
+          "border-2 border-light-surface dark:border-gray-700 bg-transparent text-light-text dark:text-gray-200 hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary",
         secondary:
-          "bg-[#DBE2EF] dark:bg-[#121A27] text-[#112D4E] dark:text-[#E5E7EB] hover:bg-[#3F72AF]/10 dark:hover:bg-[#3F8EFC]/10",
+          "bg-light-surface dark:bg-dark-surface text-light-text dark:text-gray-200 hover:bg-light-primary/10 dark:hover:bg-dark-primary/10",
         ghost:
-          "hover:bg-[#DBE2EF]/60 dark:hover:bg-[#121A27] text-[#112D4E] dark:text-[#E5E7EB]",
+          "hover:bg-light-surface/60 dark:hover:bg-dark-surface text-light-text dark:text-gray-200",
         link:
-          "text-[#3F72AF] dark:text-[#3F8EFC] underline-offset-4 hover:underline p-0 h-auto",
+          "text-light-primary dark:text-dark-primary underline-offset-4 hover:underline p-0 h-auto",
       },
       size: {
         default: "h-10 px-5 py-2",

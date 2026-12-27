@@ -30,6 +30,7 @@
     "react-type-animation": "^3.2.0",
     "resend": "^6.17.1",
     "tailwind-merge": "^3.5.0",
+    "three": "^0.180.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
@@ -37,6 +38,7 @@
     "@types/node": "^25",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.180.0",
     "autoprefixer": "^10.4.27",
     "eslint": "^10",
     "eslint-config-next": "16.2.3",
