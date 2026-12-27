@@ -1,4 +1,4 @@
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 @import "tailwindcss";
 
 /* ─── Dark mode: use .dark class (matches next-themes) ─── */
@@ -10,17 +10,23 @@
   --font-mono: "DM Mono", monospace;
 
   /* Custom color tokens */
-  --color-light-bg: #f9f7f7;
-  --color-light-surface: #dbe2ef;
-  --color-light-primary: #3f72af;
-  --color-light-primary-hover: #2c5a91;
-  --color-light-text: #112d4e;
+  --color-light-bg: #fbfaf8;
+  --color-light-surface: #e7e4df;
+  --color-light-primary: #24211d;
+  --color-light-primary-hover: #4b443c;
+  --color-light-text: #191714;
 
-  --color-dark-bg: #080d14;
-  --color-dark-surface: #121a27;
-  --color-dark-primary: #3f8efc;
-  --color-dark-text: #e5e7eb;
-  --color-dark-secondary: #9ca3af;
+  --color-dark-bg: #0c0b0a;
+  --color-dark-deep: #070605;
+  --color-dark-surface: #191715;
+  --color-dark-primary: #f4f0e9;
+  --color-dark-primary-hover: #ded5c8;
+  --color-dark-text: #f4f0e9;
+  --color-dark-secondary: #aaa39a;
+  --color-dark-muted: #bcb5aa;
+  --color-dark-highlight: #e8dfd2;
+  --color-brand-cyan: #d8c7a8;
+  --color-brand-violet: #b8a58a;
 }
 
 /* ─── Base layer ─── */
@@ -39,9 +45,10 @@
   body {
     min-height: 100vh;
     background:
-      radial-gradient(circle at 18% 10%, rgba(63, 114, 175, 0.12), transparent 28rem),
-      linear-gradient(180deg, #f9f7f7 0%, #eef3fb 48%, #f9f7f7 100%);
-    color: #112d4e;
+      radial-gradient(ellipse at 12% 0%, rgba(185, 156, 112, 0.14), transparent 34rem),
+      radial-gradient(ellipse at 92% 24%, rgba(0, 0, 0, 0.04), transparent 30rem),
+      linear-gradient(145deg, #ffffff 0%, #f7f5f1 52%, #fbfaf8 100%);
+    color: #191714;
     font-family: var(--font-body);
     transition:
       background-color 0.3s,
@@ -51,10 +58,10 @@
   /* Dark mode body — uses .dark class via @variant above */
   .dark body {
     background:
-      radial-gradient(circle at 20% 0%, rgba(63, 142, 252, 0.15), transparent 30rem),
-      radial-gradient(circle at 82% 32%, rgba(16, 185, 129, 0.08), transparent 24rem),
-      linear-gradient(180deg, #080d14 0%, #0c1420 44%, #080d14 100%);
-    color: #e5e7eb;
+      radial-gradient(ellipse at 14% 0%, rgba(190, 161, 117, 0.13), transparent 34rem),
+      radial-gradient(ellipse at 88% 28%, rgba(255, 255, 255, 0.045), transparent 30rem),
+      linear-gradient(145deg, #080706 0%, #12100e 52%, #0c0b0a 100%);
+    color: #f4f0e9;
   }
 
   h1,
@@ -72,16 +79,16 @@
   }
 
   :focus-visible {
-    outline: 2px solid #3f72af;
+    outline: 2px solid #8b7355;
   }
 
   .dark :focus-visible {
-    outline-color: #60a5fa;
+    outline-color: #d8c7a8;
   }
 
   /* Dark mode border override */
   .dark * {
-    border-color: #243246;
+    border-color: #302b25;
   }
 
   /* Scrollbar */
@@ -89,25 +96,25 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #f9f7f7;
+    background: #f5f5f5;
   }
   ::-webkit-scrollbar-thumb {
-    background: #3f72af;
+    background: #9b896e;
     border-radius: 9999px;
   }
   .dark ::-webkit-scrollbar-track {
-    background: #121212;
+    background: #0a0a0a;
   }
   .dark ::-webkit-scrollbar-thumb {
-    background: #3f8efc;
+    background: #b9a17b;
   }
 
   /* Selection */
   ::selection {
-    background-color: rgba(63, 114, 175, 0.2);
+    background-color: rgba(139, 115, 85, 0.18);
   }
   .dark ::selection {
-    background-color: rgba(63, 142, 252, 0.3);
+    background-color: rgba(216, 199, 168, 0.24);
   }
 }
 
@@ -173,10 +180,10 @@
 
   /* Glow */
   .glow-primary {
-    box-shadow: 0 0 30px rgba(63, 114, 175, 0.3);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
   }
   .dark .glow-primary {
-    box-shadow: 0 0 30px rgba(63, 142, 252, 0.25);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.12);
   }
 
   /* Timeline line */
@@ -186,10 +193,10 @@
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(to bottom, #3f72af, transparent);
+    background: linear-gradient(to bottom, #525252, transparent);
   }
   .dark .timeline-line {
-    background: linear-gradient(to bottom, #3f8efc, transparent);
+    background: linear-gradient(to bottom, #a3a3a3, transparent);
   }
 }
 
@@ -237,7 +244,7 @@
 
 /* ─── Gradient text ─── */
 .gradient-text {
-  background: linear-gradient(135deg, #3f72af, #2c5a91, #3f72af);
+  background: linear-gradient(120deg, #24211d 0%, #8b7355 48%, #24211d 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -245,7 +252,7 @@
   animation: textGradient 4s linear infinite;
 }
 .dark .gradient-text {
-  background: linear-gradient(135deg, #3f8efc, #60a5fa, #3f8efc);
+  background: linear-gradient(120deg, #f4f0e9 0%, #c7ad83 48%, #f4f0e9 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -265,5 +272,254 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═══ Glass system ═══
+   Intentionally unlayered so it wins over the background / border utilities
+   already present on the cards. */
+:root {
+  --glass-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(247, 245, 241, 0.58));
+  --glass-edge: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(185, 156, 112, 0.28) 44%,
+    rgba(36, 33, 29, 0.12) 100%
+  );
+  --glass-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --glass-spot: rgba(185, 156, 112, 0.13);
+}
+.dark {
+  --glass-fill: linear-gradient(145deg, rgba(216, 199, 168, 0.09), rgba(25, 23, 21, 0.76));
+  --glass-edge: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.07) 38%,
+    rgba(255, 255, 255, 0.04) 65%,
+    rgba(216, 199, 168, 0.25)
+  );
+  --glass-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --glass-spot: rgba(216, 199, 168, 0.12);
+}
+
+@layer components {
+  :where(.glass-card) {
+    position: relative;
+  }
+}
+
+.glass-card {
+  border: 1px solid transparent;
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-radius: 1rem;
+}
+/* gradient hairline edge */
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-edge);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude; /* must follow the shorthand, which resets it */
+  pointer-events: none;
+}
+/* light that follows the cursor */
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    var(--glass-spot),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.glass-card:hover::after {
+  opacity: 1;
+}
+
+/* Project cards use a quieter frame than the shared glass cards. */
+.projects-section {
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(185, 156, 112, 0.1), transparent 42rem),
+    linear-gradient(180deg, #f3f0eb 0%, #f8f6f2 48%, #eeebe5 100%);
+}
+.dark .projects-section {
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(190, 161, 117, 0.1), transparent 42rem),
+    linear-gradient(180deg, #100e0c 0%, #13110f 48%, #0c0b0a 100%);
+}
+.project-card {
+  position: relative;
+  border: 1px solid rgba(139, 115, 85, 0.24);
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 18px 50px -34px rgba(43, 35, 23, 0.34), 0 0 48px -40px rgba(185, 156, 112, 0.5);
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.project-card:hover {
+  border-color: rgba(139, 115, 85, 0.52);
+  box-shadow: 0 24px 56px -34px rgba(43, 35, 23, 0.46), 0 0 56px -34px rgba(185, 156, 112, 0.46);
+}
+.project-card::before {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185, 156, 112, 0.72), transparent);
+  content: "";
+  pointer-events: none;
+}
+.dark .project-card {
+  border-color: rgba(216, 199, 168, 0.19);
+  background: linear-gradient(145deg, rgba(36, 31, 25, 0.96), rgba(20, 18, 16, 0.98));
+  box-shadow: 0 20px 54px -34px rgba(0, 0, 0, 0.85), 0 0 52px -42px rgba(216, 199, 168, 0.45);
+}
+.dark .project-card:hover {
+  border-color: rgba(216, 199, 168, 0.43);
+  box-shadow: 0 25px 60px -34px rgba(0, 0, 0, 0.95), 0 0 58px -36px rgba(216, 199, 168, 0.42);
+}
+.project-card-image {
+  background: #ded9d0;
+}
+.dark .project-card-image {
+  background: #1a1714;
+}
+.project-card-action {
+  display: inline-flex;
+  width: 2.35rem;
+  height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  background: rgba(20, 18, 16, 0.58);
+  color: #fff;
+  backdrop-filter: blur(12px);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+.project-card-action:hover {
+  transform: translateY(-2px);
+  border-color: rgba(216, 199, 168, 0.55);
+  background: rgba(20, 18, 16, 0.88);
+}
+.project-card-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: rgba(36, 33, 29, 0.62);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  transition: color 180ms ease;
+}
+.project-card-text-link:hover {
+  color: #8b7355;
+}
+.dark .project-card-text-link {
+  color: rgba(232, 223, 210, 0.62);
+}
+.dark .project-card-text-link:hover {
+  color: #d8c7a8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card-action,
+  .project-card-text-link {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ─── Aurora backdrop ─── */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora span {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  opacity: 0.17;
+  animation: aurora 26s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1) {
+  top: -24vmax;
+  left: -18vmax;
+  background: radial-gradient(closest-side, #b9a17b, transparent);
+}
+.aurora span:nth-child(2) {
+  top: 22vh;
+  right: -28vmax;
+  background: radial-gradient(closest-side, #e9e1d3, transparent);
+  animation-delay: -9s;
+}
+.aurora span:nth-child(3) {
+  bottom: -30vmax;
+  left: 14vw;
+  background: radial-gradient(closest-side, #75634a, transparent);
+  animation-delay: -17s;
+}
+.dark .aurora span {
+  opacity: 0.15;
+}
+
+.experience-section {
+  background:
+    radial-gradient(ellipse 58% 42% at 78% 18%, rgba(185, 156, 112, 0.08), transparent 100%),
+    radial-gradient(ellipse 38% 32% at 5% 82%, rgba(0, 0, 0, 0.025), transparent 100%);
+}
+.dark .experience-section {
+  background:
+    radial-gradient(ellipse 58% 42% at 78% 18%, rgba(190, 161, 117, 0.1), transparent 100%),
+    radial-gradient(ellipse 38% 32% at 5% 82%, rgba(255, 255, 255, 0.025), transparent 100%);
+}
+
+@keyframes aurora {
+  to {
+    transform: translate3d(8vmax, 6vmax, 0) scale(1.15);
+  }
+}
+
+/* slow light sweep across the portrait glass */
+.portrait-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
+  transform: translateX(-120%);
+  animation: sheen 7s ease-in-out 2s infinite;
+}
+@keyframes sheen {
+  35%,
+  100% {
+    transform: translateX(120%);
   }
 }

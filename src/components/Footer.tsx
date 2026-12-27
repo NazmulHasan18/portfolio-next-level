@@ -24,25 +24,31 @@ export default function Footer() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="relative bg-[#112D4E] dark:bg-[#0A0A0A] text-white overflow-hidden">
+    <footer className="relative border-t border-white/10 bg-light-text/92 dark:bg-dark-deep/70 backdrop-blur-xl text-white overflow-hidden">
       {/* Decorative blobs */}
-      <div className="absolute top-0 left-0 w-64 h-64 rounded-full bg-[#3F72AF]/10 blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-[#3F72AF]/5 blur-3xl" />
+      <div className="absolute top-0 left-0 w-64 h-64 rounded-full bg-light-primary/10 blur-3xl" />
+      <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-light-primary/5 blur-3xl" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <Image src={"/logoNH.png"} alt="NH Logo" width={32} height={32}></Image>
+              <Image
+                src="/golden-ns-logo.png"
+                alt="Nazmul Hasan NS monogram"
+                width={90}
+                height={60}
+                className="h-12 w-18 object-contain"
+              />
 
               <span className="font-display text-lg">
-                Nazmul Hasan<span className="text-[#3F72AF]">.</span>
+                Nazmul Hasan<span className="text-light-primary">.</span>
               </span>
             </div>
             <p className="font-body text-sm text-white/50 max-w-xs leading-relaxed mb-6">
-              Fullstack web developer building modern, high-performance web apps with Next.js, React, Node.js,
-              and MongoDB.
+              Full Stack Engineer building SaaS products across AI workflows, integrations, APIs, and database
+              performance.
             </p>
             <div className="flex gap-2">
               {socials.map(({ icon: Icon, href, label }) => (
@@ -53,7 +59,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.15, y: -2 }}
                   whileTap={{ scale: 0.9 }}
-                  className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#3F72AF]/30 flex items-center justify-center text-white/50 hover:text-white transition-all"
+                  className="w-9 h-9 rounded-xl bg-white/5 hover:bg-light-primary/30 flex items-center justify-center text-white/50 hover:text-white transition-all"
                   aria-label={label}
                 >
                   <Icon className="w-4 h-4" />
@@ -123,7 +129,7 @@ export default function Footer() {
             onClick={scrollToTop}
             whileHover={{ scale: 1.1, y: -2 }}
             whileTap={{ scale: 0.9 }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-[#3F72AF]/30 text-white/50 hover:text-white text-xs font-medium transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-light-primary/30 text-white/50 hover:text-white text-xs font-medium transition-all"
           >
             Back to top
             <ArrowUp className="w-3 h-3" />

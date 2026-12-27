@@ -33,7 +33,7 @@ export default function CursorGlow() {
   return (
     <div
       ref={glowRef}
-      className="pointer-events-none fixed top-0 left-0 z-0 w-100 h-100 rounded-full opacity-[0.04] dark:opacity-[0.06] bg-[#000000] dark:bg-[#3F8EFC] blur-[80px] hidden md:block"
+      className="pointer-events-none fixed top-0 left-0 z-0 w-100 h-100 rounded-full opacity-[0.04] dark:opacity-[0.06] bg-black dark:bg-dark-primary blur-[80px] hidden md:block"
       style={{ willChange: "transform" }}
     />
   );

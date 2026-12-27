@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export default function Loading() {
   const dots = [0, 1, 2, 3, 4];
@@ -79,23 +80,8 @@ export default function Loading() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3, duration: 0.6, ease: "backOut" }}
             className="relative z-10 flex items-center justify-center rounded-full"
-            style={{
-              width: 48,
-              height: 48,
-              background: "var(--color-light-primary)",
-            }}
           >
-            <span
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: 20,
-                fontWeight: 700,
-                color: "#fff",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              N
-            </span>
+            <Image src="/golden-ns-logo.png" alt="Nazmul Hasan NS monogram" width={90} height={60} priority />
           </motion.div>
         </div>
 

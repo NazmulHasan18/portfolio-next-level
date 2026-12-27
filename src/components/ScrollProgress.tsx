@@ -31,7 +31,7 @@ export default function ScrollProgress() {
       <motion.button
         onClick={scrollToTop}
         style={{ opacity }}
-        className="fixed bottom-6 right-6 z-60 h-12 w-12 overflow-hidden rounded-full border border-white/10 bg-[#112D4E]/15 shadow-lg backdrop-blur-md dark:bg-white/10"
+        className="fixed bottom-6 right-6 z-60 h-12 w-12 overflow-hidden rounded-full border border-white/10 bg-light-text/15 shadow-lg backdrop-blur-md dark:bg-white/10"
         aria-label="Back to top"
       >
         <motion.div
