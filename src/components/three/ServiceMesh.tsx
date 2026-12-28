@@ -2,18 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { FaAws, FaBrain } from "react-icons/fa6";
-import {
-  SiLangchain,
-  SiLanggraph,
-  SiNextdotjs,
-  SiPostgresql,
-  SiRabbitmq,
-  SiReact,
-  SiRedis,
-} from "react-icons/si";
 import * as THREE from "three";
 
 /**
@@ -27,14 +15,14 @@ import * as THREE from "three";
 const ORBIT_RADIUS = 1.72;
 
 const NODES = [
-  { name: "AWS", icon: FaAws, color: "#ff9900" },
-  { name: "RAG", icon: FaBrain, color: "#b69cff" },
-  { name: "PostgreSQL", icon: SiPostgresql, color: "#4169e1" },
-  { name: "Redis", icon: SiRedis, color: "#d82c20" },
-  { name: "RabbitMQ", icon: SiRabbitmq, color: "#ff6600" },
-  { name: "LangGraph", icon: SiLanggraph, color: "#1c3c3c" },
-  { name: "LangChain", icon: SiLangchain, color: "#1c3c3c" },
-  { name: "Next.js", icon: SiNextdotjs, color: "#f4f1ea" },
+  { name: "AWS", icon: "./icons/aws.svg" },
+  { name: "RAG", icon: "./icons/rag.svg" },
+  { name: "PostgreSQL", icon: "./icons/postgresql.svg" },
+  { name: "Redis", icon: "./icons/redis.svg" },
+  { name: "RabbitMQ", icon: "./icons/rabbitmq.svg" },
+  { name: "LangGraph", icon: "./icons/langgraph.svg" },
+  { name: "LangChain", icon: "./icons/langchain.svg" },
+  { name: "Next.js", icon: "./icons/nextjs.svg" },
 ] as const;
 
 // Keep every node on the same circle, with a small per-load angular variation.
@@ -93,13 +81,8 @@ function labelTexture(text: string, dark: boolean) {
   return t;
 }
 
-function serviceMarkTexture(icon: typeof SiReact, color: string) {
-  const svg = renderToStaticMarkup(createElement(icon, { size: 96, color }))
-    .replace(/currentColor/g, color)
-    .replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
-  const texture = new THREE.TextureLoader().load(
-    `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
-  );
+function serviceMarkTexture(icon: string) {
+  const texture = new THREE.TextureLoader().load(icon);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }
@@ -167,18 +150,24 @@ export default function ServiceMesh({ anchor }: { anchor: React.RefObject<HTMLEl
       opacity: dark ? 0.72 : 0.82,
       depthWrite: false,
     });
-    const nodes = NODES.map(({ name, icon, color }, index) => {
+    const nodes = NODES.map(({ name, icon }, index) => {
       const g = new THREE.Group();
       const pos = nodePositions[index];
       g.position.set(pos[0], pos[1], pos[2]);
-      const markTexture = serviceMarkTexture(icon, color);
+      const markTexture = serviceMarkTexture(icon);
       textures.push(markTexture);
       const shellGroup = new THREE.Group();
       shellGroup.add(new THREE.Mesh(shell, shellMat), new THREE.LineSegments(edges, edgeMat));
       const logo = new THREE.Sprite(
-        new THREE.SpriteMaterial({ map: markTexture, transparent: true, depthWrite: false }),
+        new THREE.SpriteMaterial({
+          map: markTexture,
+          transparent: true,
+          depthTest: false,
+          depthWrite: false,
+        }),
       );
-      logo.scale.set(0.12, 0.12, 1);
+      logo.scale.set(0.2, 0.2, 1);
+      logo.renderOrder = 2;
       const haloMat = new THREE.SpriteMaterial({
         map: glow,
         color: line,
